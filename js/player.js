@@ -17,11 +17,12 @@ const GESPERRT = new Set([2, 5, 100, 101, 150, 153]);
 
 /**
  * Spielt ein Video im Behälter ab.
+ * bereit(): Der Player ist da. Bis laeuft() kommt, kann noch Werbung laufen.
  * gesperrt(code): Video fehlt oder darf nicht eingebettet werden.
  * blockiert(): Der Browser lässt den automatischen Start nicht zu.
  * offline(): YouTube ist nicht erreichbar.
  */
-export function spieleAb(behaelter, videoId, { laeuft, gesperrt, blockiert, offline } = {}) {
+export function spieleAb(behaelter, videoId, { bereit, laeuft, gesperrt, blockiert, offline } = {}) {
   let player = null, weg = false;
   ladeApi().then(YT => {
     if (weg) return;
@@ -31,7 +32,7 @@ export function spieleAb(behaelter, videoId, { laeuft, gesperrt, blockiert, offl
       width: '100%', height: '100%', videoId, host: 'https://www.youtube-nocookie.com',
       playerVars: { autoplay: 1, playsinline: 1, rel: 0, origin: location.origin },
       events: {
-        onReady: e => { if (!weg) e.target.playVideo(); },
+        onReady: e => { if (!weg) { bereit?.(); e.target.playVideo(); } },
         onStateChange: e => { if (!weg && e.data === YT.PlayerState.PLAYING) laeuft?.(); },
         onError: e => { if (!weg && GESPERRT.has(e.data)) gesperrt?.(e.data); },
         onAutoplayBlocked: () => { if (!weg) blockiert?.(); },

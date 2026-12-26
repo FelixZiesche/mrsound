@@ -61,7 +61,7 @@ Für die Klasse:
 
 1. „Song starten“ antippen, Handy umdrehen.
 2. Der Player wird erst erzeugt, wenn das Handy mit dem Display nach unten liegt. Ohne Lagesensor startet er nach einem kurzen Countdown.
-3. Handy hochnehmen: Der Player wird sofort entfernt, die Zeitleiste erscheint.
+3. Handy hochnehmen: Sobald das Display nach oben zeigt, wird der Player sofort entfernt und die Zeitleiste erscheint. Kurzes Wackeln und Schräghalten stoppen den Song nicht.
 4. Lücke wählen, Einspruch abfragen, auflösen. „Nochmal hören“ geht bis zur Auflösung.
 
 ## Ablauf in der Klasse
