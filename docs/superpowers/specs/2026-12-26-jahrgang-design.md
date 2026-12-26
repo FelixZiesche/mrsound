@@ -23,7 +23,7 @@ Ein Partyspiel für Gruppen: Ein Song läuft, das Team schätzt das Erscheinungs
 ## Nicht dabei
 
 - Konten, Online-Spiel über mehrere Orte, Kartendruck, Spotify.
-- Namen von Mitspielern. Teams haben nur Farben, damit in der Klasse keine Schülerdaten anfallen.
+- Namen von Mitspielern. Teams können einen eigenen Namen bekommen, er bleibt auf dem Gerät und steht nicht im QR-Code.
 
 ## Woran es scheitern würde
 

@@ -26,6 +26,7 @@ body {
 #app { min-height: 100dvh; }
 h1 { font-size: 2.5rem; font-weight: 800; line-height: 1; letter-spacing: -.01em; text-wrap: balance; }
 ul, ol { padding: 0; list-style: none; }
+h1, .ansage, .teamknopf, .luecke.fest, .uebersicht b, .ende b { overflow-wrap: anywhere; } /* lange Teamnamen */
 
 /* Knöpfe */
 button, a.leise {
@@ -59,6 +60,10 @@ legend small { margin-left: .3rem; font-size: 1.0625rem; font-weight: 500; }
 .gross .wahl { flex: 1 1 16rem; }
 .gross .wahl span { height: 100%; padding: 1rem; font-weight: 500; text-align: left; }
 .gross b { display: block; font-size: 1.5rem; line-height: 1.15; }
+/* Jedes Namensfeld trägt die Farbe seines Teams */
+.namen { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .5rem; }
+.namen input { width: 100%; min-width: 0; min-height: 3rem; padding: .5rem .9rem; border: 2px solid var(--tinte); border-radius: .5rem; background: var(--team); color: inherit; font: inherit; font-weight: 700; }
+.namen input::placeholder { color: inherit; opacity: .75; font-weight: 500; }
 /* Jahrzehnte als Skala: Striche oben, gewählte Sender bekommen die Nadel */
 .skalenwahl { gap: 0; border-radius: .5rem; background: repeating-linear-gradient(90deg, var(--strich) 0 2px, transparent 2px 10px) 0 0/100% .7rem no-repeat, var(--glas); }
 .skalenwahl .wahl { flex: 1 1 25%; }
@@ -139,7 +144,8 @@ legend small { margin-left: .3rem; font-size: 1.0625rem; font-weight: 500; }
 .ende { display: grid; align-content: center; gap: 1.5rem; max-width: 44rem; min-height: 100dvh; margin-inline: auto; padding: 1.5rem 1.25rem; }
 .ende h1 { font-size: clamp(3rem, 15vw, 6.5rem); line-height: .9; }
 .ende ol { display: grid; gap: .5rem; }
-.ende li { display: flex; justify-content: space-between; padding: .8rem 1rem; border: 2px solid var(--tinte); border-radius: .5rem; background: var(--team); font-size: 1.375rem; }
+.ende li span { flex: none; }
+.ende li { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; border: 2px solid var(--tinte); border-radius: .5rem; background: var(--team); font-size: 1.375rem; }
 
 /* Eigene Listen */
 .eigene form { display: grid; gap: 1rem; }
@@ -174,7 +180,7 @@ legend small { margin-left: .3rem; font-size: 1.0625rem; font-weight: 500; }
   .klasse button.luecke span { width: 2.5rem; height: 2.5rem; margin: 0; padding: 0; overflow: hidden; border: 4px solid var(--tinte); border-radius: 50%; font-size: 0; }
   .klasse button.luecke:hover span { background: var(--team); }
   .klasse button.luecke[aria-pressed=true] span { border-color: var(--nadel); background: var(--nadel); }
-  .klasse .luecke.fest { align-items: flex-end; }
+  .klasse .luecke.fest { flex-shrink: 1; align-items: flex-end; }
   .klasse .luecke.fest span { margin: 0; padding: .3rem .4rem; font-size: 1.125rem; line-height: 1.1; }
   .klasse .luecke[aria-pressed=true]::before, .klasse .luecke.fest::before { inset: -3.5rem auto -1.25rem calc(50% - 3px); border: 0; border-left: 6px solid var(--nadel); translate: none; }
   .klasse .tasten { display: flex; flex-wrap: wrap; gap: 1rem; }

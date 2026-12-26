@@ -4,6 +4,9 @@ export const TEAM = { blau: 'Team Blau', rot: 'Team Rot', gelb: 'Team Gelb', gru
 const ZEICHEN = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = text => String(text ?? '').replace(/[&<>"']/g, z => ZEICHEN[z]);
 
+/** Eigener Name oder die Farbe, fertig für die Ausgabe als HTML. namen: {blau: 'Die Checker'} */
+export const teamName = (farbe, namen) => esc(namen?.[farbe]?.replace(/\s+/g, ' ').trim() || TEAM[farbe]);
+
 // Der Schnurrbart von Mr.Sound besteht aus Pegelbalken: [Abstand zur Mitte, oben, Höhe]
 const BALKEN = [[5, 13, 15], [15, 8, 27], [25, 7, 30], [35, 11, 24], [45, 14, 16], [55, 10, 11], [65, 3, 9]];
 export const bart = () => `<svg class="bart" viewBox="-72 0 144 40" aria-hidden="true">${

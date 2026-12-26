@@ -10,6 +10,8 @@ Spielen: https://felixziesche.github.io/mrsound/
 
 **Am Beamer:** Der Rechner zeigt das Spielfeld, ein Handy an der Box spielt die Musik. Das Handy scannt am Anfang den QR-Code. Beide zeigen dieselbe Songnummer. Der Code enthält keine Titel.
 
+**Teams:** 2 bis 6, auf Wunsch mit eigenen Namen. Sie bleiben auf dem Gerät und stehen nicht im QR-Code.
+
 **Regeln:** Jedes Team startet mit einer Karte und zwei Chips. Vor der Auflösung darf ein anderes Team mit einem Chip Einspruch erheben und eine andere Stelle wählen. Liegt nur der Einspruch richtig, geht die Karte an dieses Team. Wer zuerst das Ziel erreicht, gewinnt.
 
 ## Am Rechner ausprobieren
