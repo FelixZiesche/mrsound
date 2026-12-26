@@ -1,0 +1,87 @@
+# Mr.Sound: Design
+
+Stand: 26.12.2026. Der Arbeitstitel war „Jahrgang“, der Projektordner heißt noch so.
+
+## Worum es geht
+
+Ein Partyspiel für Gruppen: Ein Song läuft, das Team schätzt das Erscheinungsjahr und sortiert ihn in seine Zeitleiste ein. Eigenständiges Spiel mit eigenem Namen, eigener Gestaltung und eigenen Songlisten.
+
+## Vom Auftraggeber entschieden
+
+- Zwei Varianten: am Tisch mit einem Handy und in der Klasse mit Beamer plus Handy.
+- Musik kommt von YouTube bzw. YouTube Music. Spotify entfällt.
+- Niemand kennt den Song vor der Auflösung, auch der DJ nicht.
+- Die App heißt Mr.Sound und ist eine installierbare PWA wie Morgenblick.
+- Gespielt werden bekannte Top-Hits, filterbar nach Kategorien.
+
+## Ziele
+
+- In unter einer Minute spielbereit, ohne Konto und ohne Installation.
+- Der Songtitel ist vor der Auflösung auf keinem Bildschirm zu lesen, den jemand ansieht.
+- Bedienung und Texte auf Deutsch.
+
+## Nicht dabei
+
+- Konten, Online-Spiel über mehrere Orte, Kartendruck, Spotify.
+- Namen von Mitspielern. Teams haben nur Farben, damit in der Klasse keine Schülerdaten anfallen.
+
+## Woran es scheitern würde
+
+- Der Titel blitzt beim Umdrehen kurz auf.
+- Falsche Jahre in der Startliste.
+- Ein gesperrtes Video hält die Runde auf.
+
+## Rahmenbedingungen
+
+- YouTube: Der Player darf nicht verdeckt werden, muss mindestens 200 x 200 px groß sein und darf erst automatisch starten, wenn er mehr als zur Hälfte sichtbar ist. Ton ohne Bild und Hintergrundwiedergabe sind nicht erlaubt.
+- Der YouTube-Player braucht einen Referer, läuft also nicht aus einer lokalen Datei. Lagesensoren brauchen HTTPS. Fürs Handy muss die Seite deshalb im Netz liegen. Veröffentlicht wird erst nach ausdrücklichem Ja.
+- Vor manchen Songs kann YouTube Werbung zeigen. Darauf hat die App keinen Einfluss.
+- Auf dem Rechner gibt es Python 3, aber kein Node. Die App kommt ohne Build-Schritt aus.
+
+## Ansätze
+
+1. **Handy mit dem Display nach unten (gewählt).** Der Player ist auf der Seite voll sichtbar, nur schaut niemand darauf. Nachteil: Das Handy ist während des Songs nicht bedienbar, und YouTube regelt den Fall nicht ausdrücklich.
+2. **DJ sieht den Titel und rät nicht mit.** Technisch am einfachsten, widerspricht aber der Vorgabe.
+3. **Video in der App verdecken oder ausblenden.** Bequem, verstößt aber gegen die YouTube-Regeln.
+
+Für die Klasse:
+
+1. **QR-Code mit fester Songreihenfolge (gewählt).** Kein Server, funktioniert auch in strengen Schulnetzen. Nachteil: Beamer und Handy zählen getrennt, beide zeigen deshalb groß die Songnummer.
+2. **Live-Verbindung der Geräte.** Komfortabler, braucht aber einen Vermittlungsserver und scheitert leicht am Schulnetz.
+
+## Spielregeln
+
+- 2 bis 6 Teams. Jedes beginnt mit einer offenen Karte und 2 Chips.
+- Das Team am Zug hört den Song und wählt eine Lücke in seiner Zeitleiste. Gleiche Jahre gelten links und rechts als richtig.
+- Einspruch: Vor der Auflösung kann genau ein anderes Team einen Chip setzen und eine andere Lücke wählen. Der Chip ist in jedem Fall weg.
+- Auflösung: Jahr, Titel, Interpret. Liegt das Team am Zug richtig, behält es die Karte. Liegt nur der Einspruch richtig, geht die Karte an das andere Team. Sonst wird sie abgelegt.
+- Wer zuerst 10 Karten hat, gewinnt. Das Ziel ist beim Start einstellbar.
+
+## Ablauf am Tisch
+
+1. „Song starten“ antippen, Handy umdrehen.
+2. Der Player wird erst erzeugt, wenn das Handy mit dem Display nach unten liegt. Ohne Lagesensor startet er nach einem kurzen Countdown.
+3. Handy hochnehmen: Der Player wird sofort entfernt, die Zeitleiste erscheint.
+4. Lücke wählen, Einspruch abfragen, auflösen. „Nochmal hören“ geht bis zur Auflösung.
+
+## Ablauf in der Klasse
+
+1. Der Beamer zeigt einen QR-Code. Er enthält nur die Video-Kennungen in gemischter Reihenfolge, im Teil der Adresse hinter dem #, der nicht an den Server geht.
+2. Das Handy öffnet damit die Abspielseite. Sie kennt keine Titel und zeigt nur „Song 7“.
+3. Bedient wird das Spielfeld am Rechner. Dort wird YouTube nie geladen.
+4. Gesperrtes Video: Das Handy gibt einen Signalton und meldet nach dem Hochnehmen „Song 7 überspringen“. Am Beamer gibt es dafür einen Knopf.
+
+## Songs
+
+- Startliste „Top-Hits“ quer durch die Jahrzehnte, filterbar nach Jahrzehnt, Musikrichtung (Pop, Rock, Hip-Hop & R&B, Dance & Disco, Schlager & Party) und Sprache.
+- Das Jahr ist das der Erstveröffentlichung, nicht das des Videos. Jedes Jahr wird gegen eine zweite Quelle geprüft, strittige Songs fliegen raus.
+- Jedes Video wird darauf geprüft, ob es sich einbetten lässt, und einmal wirklich angespielt. Ländersperren zeigen sich erst dabei.
+- Eigene Listen: Link, Titel, Interpret, Jahr. Gespeichert wird im Browser, Export und Import als Datei.
+
+## Bleibt dem Bauenden überlassen
+
+- Dateiaufteilung, Gestaltung, Schwellwerte für den Lagesensor, Umsetzung des QR-Codes.
+
+## Offenes Risiko
+
+Ob der Song nach dem Umdrehen auf iPhones ohne weiteres Antippen startet, zeigt erst der Test am echten Gerät.

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<title>Tests</title>
+<pre>ERGEBNIS Tests nicht gestartet</pre>
+<script type="module">
+  // Feste Importe: Die Seite gilt erst als geladen, wenn alle Testdateien da sind.
+  import { starte } from './pruefen.js';
+  import './spiel.test.js';
+  import './listen.test.js';
+  import './lage.test.js';
+  import './qr.test.js';
+  await starte();
+</script>
+</html>

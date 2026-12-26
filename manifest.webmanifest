@@ -1,0 +1,15 @@
+{
+  "name": "Mr.Sound",
+  "short_name": "Mr.Sound",
+  "description": "Das Musik-Zeitleistenspiel für Gruppen",
+  "lang": "de",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17233a",
+  "theme_color": "#17233a",
+  "icons": [
+    { "src": "app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

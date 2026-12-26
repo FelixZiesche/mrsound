@@ -1,0 +1,56 @@
+// Musikhandy für die Beamer-Variante. Kennt nur die Reihenfolge der Videos, keine Titel und keine Jahre.
+import { hoere, MELDUNG } from './hoeren.js';
+import { entpacke } from './uebergabe.js';
+import { bart, lies, meldeAppAn, merke } from './teile.js';
+
+const app = document.getElementById('app');
+let plan = null, platz = 0, zustand = 'neu';
+
+function lade() {
+  plan = entpacke(location.hash);
+  const alt = lies('mrsound-musikhandy');
+  platz = plan && alt?.plan === location.hash ? Math.min(alt.platz, plan.kennungen.length) : 0;
+  zustand = 'neu';
+  zeichne();
+}
+
+function springe(schritt) {
+  platz = Math.max(0, platz + schritt);
+  zustand = 'neu';
+  merke('mrsound-musikhandy', { plan: location.hash, platz });
+  zeichne();
+}
+
+function zeichne() {
+  if (!plan) {
+    app.innerHTML = `<section class="musikhandy">${bart()}<h1>Musikhandy</h1><p>Startet das Spiel am Beamer und scannt dort den QR-Code.</p></section>`;
+    return;
+  }
+  const nummer = plan.nummer + platz;
+  if (platz >= plan.kennungen.length) {
+    app.innerHTML = `<section class="musikhandy"><h1>Alle Songs gespielt</h1><p>Für ein neues Spiel scannt den neuen QR-Code am Beamer.</p>
+      <button type="button" data-schritt="-1">Zurück zu Song ${nummer - 1}</button></section>`;
+    return;
+  }
+  const gehoert = zustand === 'gehoert', gesperrt = zustand === 'gesperrt';
+  app.innerHTML = `<section class="musikhandy">
+    <p>Am Beamer steht dieselbe Nummer:</p><h1 class="riesig">Song ${nummer}</h1>
+    ${MELDUNG[zustand] ? `<p class="hinweis" role="alert">${gesperrt ? 'Dieses Video ist gesperrt. Tippt hier auf „Weiter“ und am Beamer auf „Song überspringen“.' : MELDUNG[zustand]}</p>` : ''}
+    <div class="tasten">
+      ${gesperrt ? '' : `<button class="${gehoert ? '' : 'haupt'}" type="button" data-hoeren>${gehoert ? 'Nochmal hören' : 'Song starten'}</button>`}
+      <button class="${gehoert || gesperrt ? 'haupt' : ''}" type="button" data-schritt="1">Weiter zu Song ${nummer + 1}</button>
+      ${platz ? `<button class="leise" type="button" data-schritt="-1">Zurück zu Song ${nummer - 1}</button>` : ''}
+    </div></section>`;
+}
+
+app.addEventListener('click', e => {
+  const knopf = e.target.closest('button');
+  if (!knopf) return;
+  if (knopf.dataset.schritt) springe(Number(knopf.dataset.schritt));
+  else if ('hoeren' in knopf.dataset) {
+    hoere(app, { videoId: plan.kennungen[platz], nummer: plan.nummer + platz, fertig(was) { zustand = was; zeichne(); } });
+  }
+});
+addEventListener('hashchange', lade);
+lade();
+meldeAppAn();

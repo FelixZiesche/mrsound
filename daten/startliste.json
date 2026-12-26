@@ -1,0 +1,1719 @@
+{
+ "name": "Top-Hits",
+ "songs": [
+  {
+   "id": "8SlOj_-_rTI",
+   "titel": "Tutti Frutti",
+   "interpret": "Little Richard",
+   "jahr": 1955,
+   "art": "rock"
+  },
+  {
+   "id": "23zLefwiii4",
+   "titel": "All Shook Up",
+   "interpret": "Elvis Presley",
+   "jahr": 1957,
+   "art": "rock"
+  },
+  {
+   "id": "uFeZ_x--aRg",
+   "titel": "Johnny B. Goode",
+   "interpret": "Chuck Berry",
+   "jahr": 1958,
+   "art": "rock"
+  },
+  {
+   "id": "t6wjCcWC2aE",
+   "titel": "Non, je ne regrette rien",
+   "interpret": "Édith Piaf",
+   "jahr": 1960,
+   "art": "pop"
+  },
+  {
+   "id": "TJx9E-rUqhg",
+   "titel": "Stand by Me",
+   "interpret": "Ben E. King",
+   "jahr": 1961,
+   "art": "hiphop"
+  },
+  {
+   "id": "1WaV2x8GXj0",
+   "titel": "Ring of Fire",
+   "interpret": "Johnny Cash",
+   "jahr": 1963,
+   "art": "rock"
+  },
+  {
+   "id": "fTTsY-oz6Go",
+   "titel": "You Really Got Me",
+   "interpret": "The Kinks",
+   "jahr": 1964,
+   "art": "rock"
+  },
+  {
+   "id": "y3KJ7d2qBoA",
+   "titel": "My Girl",
+   "interpret": "The Temptations",
+   "jahr": 1964,
+   "art": "hiphop"
+  },
+  {
+   "id": "BTmtOd4mpco",
+   "titel": "Marmor, Stein und Eisen bricht",
+   "interpret": "Drafi Deutscher",
+   "jahr": 1965,
+   "art": "schlager",
+   "deutsch": true
+  },
+  {
+   "id": "O4irXQhgMqg",
+   "titel": "Paint It Black",
+   "interpret": "The Rolling Stones",
+   "jahr": 1966,
+   "art": "rock"
+  },
+  {
+   "id": "apBWI6xrbLY",
+   "titel": "Good Vibrations",
+   "interpret": "The Beach Boys",
+   "jahr": 1966,
+   "art": "pop"
+  },
+  {
+   "id": "G5EuEF05G2M",
+   "titel": "I'm a Believer",
+   "interpret": "The Monkees",
+   "jahr": 1966,
+   "art": "pop"
+  },
+  {
+   "id": "A_MjCqQoLLA",
+   "titel": "Hey Jude",
+   "interpret": "The Beatles",
+   "jahr": 1968,
+   "art": "pop"
+  },
+  {
+   "id": "rTVjnBo96Ug",
+   "titel": "(Sittin' On) The Dock of the Bay",
+   "interpret": "Otis Redding",
+   "jahr": 1968,
+   "art": "hiphop"
+  },
+  {
+   "id": "_C2vqI9FVwg",
+   "titel": "Mrs. Robinson",
+   "interpret": "Simon & Garfunkel",
+   "jahr": 1968,
+   "art": "pop"
+  },
+  {
+   "id": "iYYRH4apXDo",
+   "titel": "Space Oddity",
+   "interpret": "David Bowie",
+   "jahr": 1969,
+   "art": "rock"
+  },
+  {
+   "id": "GmK5_lnQUbE",
+   "titel": "Sweet Caroline",
+   "interpret": "Neil Diamond",
+   "jahr": 1969,
+   "art": "pop"
+  },
+  {
+   "id": "5hid10EgMXE",
+   "titel": "Proud Mary",
+   "interpret": "Creedence Clearwater Revival",
+   "jahr": 1969,
+   "art": "rock"
+  },
+  {
+   "id": "6pcwq2usV7Y",
+   "titel": "My Way",
+   "interpret": "Frank Sinatra",
+   "jahr": 1969,
+   "art": "pop"
+  },
+  {
+   "id": "LemG0cvc4oU",
+   "titel": "Lola",
+   "interpret": "The Kinks",
+   "jahr": 1970,
+   "art": "rock"
+  },
+  {
+   "id": "rAn-AWXtHv0",
+   "titel": "Imagine",
+   "interpret": "John Lennon",
+   "jahr": 1971,
+   "art": "pop"
+  },
+  {
+   "id": "ftdZ363R9kQ",
+   "titel": "Superstition",
+   "interpret": "Stevie Wonder",
+   "jahr": 1972,
+   "art": "hiphop"
+  },
+  {
+   "id": "Sj_9CiNkkn4",
+   "titel": "Waterloo",
+   "interpret": "ABBA",
+   "jahr": 1974,
+   "art": "pop"
+  },
+  {
+   "id": "4FUBK4r2fzI",
+   "titel": "Sweet Home Alabama",
+   "interpret": "Lynyrd Skynyrd",
+   "jahr": 1974,
+   "art": "rock"
+  },
+  {
+   "id": "eltw2PVlRfc",
+   "titel": "Griechischer Wein",
+   "interpret": "Udo Jürgens",
+   "jahr": 1974,
+   "art": "schlager",
+   "deutsch": true
+  },
+  {
+   "id": "fJ9rUzIMcZQ",
+   "titel": "Bohemian Rhapsody",
+   "interpret": "Queen",
+   "jahr": 1975,
+   "art": "rock"
+  },
+  {
+   "id": "qY9nGL11_0k",
+   "titel": "Er gehört zu mir",
+   "interpret": "Marianne Rosenberg",
+   "jahr": 1975,
+   "art": "schlager",
+   "deutsch": true
+  },
+  {
+   "id": "xFrGuyw1V8s",
+   "titel": "Dancing Queen",
+   "interpret": "ABBA",
+   "jahr": 1976,
+   "art": "dance"
+  },
+  {
+   "id": "MjspoVRHF2k",
+   "titel": "Daddy Cool",
+   "interpret": "Boney M.",
+   "jahr": 1976,
+   "art": "dance"
+  },
+  {
+   "id": "DubafeFeJ7Y",
+   "titel": "Go Your Own Way",
+   "interpret": "Fleetwood Mac",
+   "jahr": 1976,
+   "art": "rock"
+  },
+  {
+   "id": "1c8N95nEZ84",
+   "titel": "Ein Bett im Kornfeld",
+   "interpret": "Jürgen Drews",
+   "jahr": 1976,
+   "art": "schlager",
+   "deutsch": true
+  },
+  {
+   "id": "e6oDrXOLs8w",
+   "titel": "Am Fenster",
+   "interpret": "City",
+   "jahr": 1977,
+   "art": "rock",
+   "deutsch": true
+  },
+  {
+   "id": "Gs069dndIYk",
+   "titel": "September",
+   "interpret": "Earth, Wind & Fire",
+   "jahr": 1978,
+   "art": "dance"
+  },
+  {
+   "id": "CS9OO0S5w2k",
+   "titel": "Y.M.C.A.",
+   "interpret": "Village People",
+   "jahr": 1978,
+   "art": "dance"
+  },
+  {
+   "id": "6JhVo2zS8hU",
+   "titel": "Rasputin",
+   "interpret": "Boney M.",
+   "jahr": 1978,
+   "art": "dance"
+  },
+  {
+   "id": "dU6w56epBdc",
+   "titel": "Baker Street",
+   "interpret": "Gerry Rafferty",
+   "jahr": 1978,
+   "art": "rock"
+  },
+  {
+   "id": "0U8wCXhVLlo",
+   "titel": "Über sieben Brücken mußt du gehn",
+   "interpret": "Karat",
+   "jahr": 1978,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "nYMeJSehCe4",
+   "titel": "Hot Stuff",
+   "interpret": "Donna Summer",
+   "jahr": 1979,
+   "art": "dance"
+  },
+  {
+   "id": "OtYmTHwRKO8",
+   "titel": "Another Brick in the Wall",
+   "interpret": "Pink Floyd",
+   "jahr": 1979,
+   "art": "rock"
+  },
+  {
+   "id": "l482T0yNkeo",
+   "titel": "Highway to Hell",
+   "interpret": "AC/DC",
+   "jahr": 1979,
+   "art": "rock"
+  },
+  {
+   "id": "MbXWrmQW-OE",
+   "titel": "Message in a Bottle",
+   "interpret": "The Police",
+   "jahr": 1979,
+   "art": "rock"
+  },
+  {
+   "id": "W8r-tXRLazs",
+   "titel": "Video Killed the Radio Star",
+   "interpret": "The Buggles",
+   "jahr": 1979,
+   "art": "pop"
+  },
+  {
+   "id": "mcCK99wHrk0",
+   "titel": "Rapper's Delight",
+   "interpret": "The Sugarhill Gang",
+   "jahr": 1979,
+   "art": "hiphop"
+  },
+  {
+   "id": "9GkVhgIeGJQ",
+   "titel": "Boys Don't Cry",
+   "interpret": "The Cure",
+   "jahr": 1979,
+   "art": "rock"
+  },
+  {
+   "id": "YkADj0TPrJA",
+   "titel": "In the Air Tonight",
+   "interpret": "Phil Collins",
+   "jahr": 1981,
+   "art": "pop"
+  },
+  {
+   "id": "1k8craCGpgs",
+   "titel": "Don't Stop Believin'",
+   "interpret": "Journey",
+   "jahr": 1981,
+   "art": "rock"
+  },
+  {
+   "id": "GGaXOdJ9kE4",
+   "titel": "Ein bißchen Frieden",
+   "interpret": "Nicole",
+   "jahr": 1982,
+   "art": "schlager",
+   "deutsch": true
+  },
+  {
+   "id": "btPJPFnesV4",
+   "titel": "Eye of the Tiger",
+   "interpret": "Survivor",
+   "jahr": 1982,
+   "art": "rock"
+  },
+  {
+   "id": "FTQbiNvZqaY",
+   "titel": "Africa",
+   "interpret": "Toto",
+   "jahr": 1982,
+   "art": "pop"
+  },
+  {
+   "id": "Zi_XLOBDo_Y",
+   "titel": "Billie Jean",
+   "interpret": "Michael Jackson",
+   "jahr": 1982,
+   "art": "dance"
+  },
+  {
+   "id": "oRdxUFDoQe0",
+   "titel": "Beat It",
+   "interpret": "Michael Jackson",
+   "jahr": 1982,
+   "art": "pop"
+  },
+  {
+   "id": "vr_UK0tSb8M",
+   "titel": "Major Tom (völlig losgelöst)",
+   "interpret": "Peter Schilling",
+   "jahr": 1982,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "co5tV9VW9o8",
+   "titel": "Sternenhimmel",
+   "interpret": "Hubert Kah",
+   "jahr": 1982,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "PobrSpMwKk4",
+   "titel": "The Message",
+   "interpret": "Grandmaster Flash and the Furious Five",
+   "jahr": 1982,
+   "art": "hiphop"
+  },
+  {
+   "id": "Fpu5a0Bl8eY",
+   "titel": "99 Luftballons",
+   "interpret": "Nena",
+   "jahr": 1983,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "PIb6AZdTr-A",
+   "titel": "Girls Just Want to Have Fun",
+   "interpret": "Cyndi Lauper",
+   "jahr": 1983,
+   "art": "pop"
+  },
+  {
+   "id": "6cucosmPj-A",
+   "titel": "Every Breath You Take",
+   "interpret": "The Police",
+   "jahr": 1983,
+   "art": "pop"
+  },
+  {
+   "id": "lcOxhH8N3Bo",
+   "titel": "Total Eclipse of the Heart",
+   "interpret": "Bonnie Tyler",
+   "jahr": 1983,
+   "art": "pop"
+  },
+  {
+   "id": "pIgZ7gMze7A",
+   "titel": "Wake Me Up Before You Go-Go",
+   "interpret": "Wham!",
+   "jahr": 1984,
+   "art": "pop"
+  },
+  {
+   "id": "bwNV7TAWN3M",
+   "titel": "Last Christmas",
+   "interpret": "Wham!",
+   "jahr": 1984,
+   "art": "pop"
+  },
+  {
+   "id": "izGwDsrQ1eQ",
+   "titel": "Careless Whisper",
+   "interpret": "George Michael",
+   "jahr": 1984,
+   "art": "pop"
+  },
+  {
+   "id": "PGNiXGX2nLU",
+   "titel": "You Spin Me Round (Like a Record)",
+   "interpret": "Dead or Alive",
+   "jahr": 1984,
+   "art": "dance"
+  },
+  {
+   "id": "t1TcDHrkQYg",
+   "titel": "Forever Young",
+   "interpret": "Alphaville",
+   "jahr": 1984,
+   "art": "pop"
+  },
+  {
+   "id": "jSPbWaT-XmA",
+   "titel": "Männer",
+   "interpret": "Herbert Grönemeyer",
+   "jahr": 1984,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "y-H895vrIU8",
+   "titel": "Rock Me Amadeus",
+   "interpret": "Falco",
+   "jahr": 1985,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "wp43OdtAAkM",
+   "titel": "Running Up That Hill",
+   "interpret": "Kate Bush",
+   "jahr": 1985,
+   "art": "pop"
+  },
+  {
+   "id": "wTP2RUD_cL0",
+   "titel": "Money for Nothing",
+   "interpret": "Dire Straits",
+   "jahr": 1985,
+   "art": "rock"
+  },
+  {
+   "id": "eNvUS-6PTbs",
+   "titel": "Cheri, Cheri Lady",
+   "interpret": "Modern Talking",
+   "jahr": 1985,
+   "art": "dance"
+  },
+  {
+   "id": "lDK9QqIzhwk",
+   "titel": "Livin' on a Prayer",
+   "interpret": "Bon Jovi",
+   "jahr": 1986,
+   "art": "rock"
+  },
+  {
+   "id": "9jK-NcRmVcw",
+   "titel": "The Final Countdown",
+   "interpret": "Europe",
+   "jahr": 1986,
+   "art": "rock"
+  },
+  {
+   "id": "H9tEvfIsDyo",
+   "titel": "Kiss",
+   "interpret": "Prince",
+   "jahr": 1986,
+   "art": "pop"
+  },
+  {
+   "id": "dQw4w9WgXcQ",
+   "titel": "Never Gonna Give You Up",
+   "interpret": "Rick Astley",
+   "jahr": 1987,
+   "art": "dance"
+  },
+  {
+   "id": "eH3giaIzONA",
+   "titel": "I Wanna Dance with Somebody",
+   "interpret": "Whitney Houston",
+   "jahr": 1987,
+   "art": "dance"
+  },
+  {
+   "id": "h7p4BjD7wb8",
+   "titel": "With or Without You",
+   "interpret": "U2",
+   "jahr": 1987,
+   "art": "rock"
+  },
+  {
+   "id": "6z8o7qAIlIU",
+   "titel": "Hier kommt Alex",
+   "interpret": "Die Toten Hosen",
+   "jahr": 1988,
+   "art": "rock",
+   "deutsch": true
+  },
+  {
+   "id": "tIFFfP87Ooc",
+   "titel": "Westerland",
+   "interpret": "Die Ärzte",
+   "jahr": 1988,
+   "art": "rock",
+   "deutsch": true
+  },
+  {
+   "id": "d-diB65scQU",
+   "titel": "Don't Worry, Be Happy",
+   "interpret": "Bobby McFerrin",
+   "jahr": 1988,
+   "art": "pop"
+  },
+  {
+   "id": "AIOAlaACuv4",
+   "titel": "Fast Car",
+   "interpret": "Tracy Chapman",
+   "jahr": 1988,
+   "art": "pop"
+  },
+  {
+   "id": "79fzeNUqQbQ",
+   "titel": "Like a Prayer",
+   "interpret": "Madonna",
+   "jahr": 1989,
+   "art": "pop"
+  },
+  {
+   "id": "u1xrNaTO1bI",
+   "titel": "Personal Jesus",
+   "interpret": "Depeche Mode",
+   "jahr": 1989,
+   "art": "pop"
+  },
+  {
+   "id": "9EcjWd-O4jI",
+   "titel": "Pump Up the Jam",
+   "interpret": "Technotronic",
+   "jahr": 1989,
+   "art": "dance"
+  },
+  {
+   "id": "0-EF60neguk",
+   "titel": "Nothing Compares 2 U",
+   "interpret": "Sinéad O'Connor",
+   "jahr": 1990,
+   "art": "pop"
+  },
+  {
+   "id": "v2AC41dglnM",
+   "titel": "Thunderstruck",
+   "interpret": "AC/DC",
+   "jahr": 1990,
+   "art": "rock"
+  },
+  {
+   "id": "GuJQSAiODqI",
+   "titel": "Vogue",
+   "interpret": "Madonna",
+   "jahr": 1990,
+   "art": "dance"
+  },
+  {
+   "id": "otCpCn0l4Wo",
+   "titel": "U Can't Touch This",
+   "interpret": "MC Hammer",
+   "jahr": 1990,
+   "art": "hiphop"
+  },
+  {
+   "id": "x6q0ciiqyG0",
+   "titel": "Verdammt, ich lieb' dich",
+   "interpret": "Matthias Reim",
+   "jahr": 1990,
+   "art": "schlager",
+   "deutsch": true
+  },
+  {
+   "id": "hTWKbfoikeg",
+   "titel": "Smells Like Teen Spirit",
+   "interpret": "Nirvana",
+   "jahr": 1991,
+   "art": "rock"
+  },
+  {
+   "id": "xwtdhWltSIg",
+   "titel": "Losing My Religion",
+   "interpret": "R.E.M.",
+   "jahr": 1991,
+   "art": "rock"
+  },
+  {
+   "id": "VUosAGDM8Sg",
+   "titel": "Die da!?!",
+   "interpret": "Die Fantastischen Vier",
+   "jahr": 1992,
+   "art": "hiphop",
+   "deutsch": true
+  },
+  {
+   "id": "XFkzRNyygfk",
+   "titel": "Creep",
+   "interpret": "Radiohead",
+   "jahr": 1992,
+   "art": "rock"
+  },
+  {
+   "id": "XhzpxjuwZy0",
+   "titel": "Jump Around",
+   "interpret": "House of Pain",
+   "jahr": 1992,
+   "art": "hiphop"
+  },
+  {
+   "id": "d73tiBBzvFM",
+   "titel": "All That She Wants",
+   "interpret": "Ace of Base",
+   "jahr": 1992,
+   "art": "dance"
+  },
+  {
+   "id": "3JWTaaS7LdU",
+   "titel": "I Will Always Love You",
+   "interpret": "Whitney Houston",
+   "jahr": 1992,
+   "art": "pop"
+  },
+  {
+   "id": "zWaymcVmJ-A",
+   "titel": "Macarena",
+   "interpret": "Los del Río",
+   "jahr": 1993,
+   "art": "dance"
+  },
+  {
+   "id": "yMR45cZbvDw",
+   "titel": "Alles nur geklaut",
+   "interpret": "Die Prinzen",
+   "jahr": 1993,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "6Ejga4kJUts",
+   "titel": "Zombie",
+   "interpret": "The Cranberries",
+   "jahr": 1994,
+   "art": "rock"
+  },
+  {
+   "id": "3mbBbFH9fAg",
+   "titel": "Black Hole Sun",
+   "interpret": "Soundgarden",
+   "jahr": 1994,
+   "art": "rock"
+  },
+  {
+   "id": "NUTGr5t3MoY",
+   "titel": "Basket Case",
+   "interpret": "Green Day",
+   "jahr": 1994,
+   "art": "rock"
+  },
+  {
+   "id": "mOYZaiDZ7BM",
+   "titel": "Cotton Eye Joe",
+   "interpret": "Rednex",
+   "jahr": 1994,
+   "art": "dance"
+  },
+  {
+   "id": "Hy8kmNEo1i8",
+   "titel": "Scatman (Ski-Ba-Bop-Ba-Dop-Bop)",
+   "interpret": "Scatman John",
+   "jahr": 1994,
+   "art": "dance"
+  },
+  {
+   "id": "6-IRnDofg6Y",
+   "titel": "Gangsta's Paradise",
+   "interpret": "Coolio",
+   "jahr": 1995,
+   "art": "hiphop"
+  },
+  {
+   "id": "bx1Bh8ZvH84",
+   "titel": "Wonderwall",
+   "interpret": "Oasis",
+   "jahr": 1995,
+   "art": "rock"
+  },
+  {
+   "id": "CC5ca6Hsb2Q",
+   "titel": "Children",
+   "interpret": "Robert Miles",
+   "jahr": 1995,
+   "art": "dance"
+  },
+  {
+   "id": "gJLIiF15wjQ",
+   "titel": "Wannabe",
+   "interpret": "Spice Girls",
+   "jahr": 1996,
+   "art": "pop"
+  },
+  {
+   "id": "p2Rch6WvPJE",
+   "titel": "Un-Break My Heart",
+   "interpret": "Toni Braxton",
+   "jahr": 1996,
+   "art": "hiphop"
+  },
+  {
+   "id": "kwEXhlVeDUw",
+   "titel": "Freed from Desire",
+   "interpret": "Gala",
+   "jahr": 1996,
+   "art": "dance"
+  },
+  {
+   "id": "tcV7VN3l3bY",
+   "titel": "Jein",
+   "interpret": "Fettes Brot",
+   "jahr": 1996,
+   "art": "hiphop",
+   "deutsch": true
+  },
+  {
+   "id": "W3q8Od5qJio",
+   "titel": "Du hast",
+   "interpret": "Rammstein",
+   "jahr": 1997,
+   "art": "rock",
+   "deutsch": true
+  },
+  {
+   "id": "x2rQzv8OWEY",
+   "titel": "Engel",
+   "interpret": "Rammstein",
+   "jahr": 1997,
+   "art": "rock",
+   "deutsch": true
+  },
+  {
+   "id": "SSbBvKaM6sk",
+   "titel": "Song 2",
+   "interpret": "Blur",
+   "jahr": 1997,
+   "art": "rock"
+  },
+  {
+   "id": "1lyu1KKwC74",
+   "titel": "Bitter Sweet Symphony",
+   "interpret": "The Verve",
+   "jahr": 1997,
+   "art": "rock"
+  },
+  {
+   "id": "9bFHsd3o1w0",
+   "titel": "My Heart Will Go On",
+   "interpret": "Celine Dion",
+   "jahr": 1997,
+   "art": "pop"
+  },
+  {
+   "id": "ZyhrYis509A",
+   "titel": "Barbie Girl",
+   "interpret": "Aqua",
+   "jahr": 1997,
+   "art": "dance"
+  },
+  {
+   "id": "HAiHEQblKeQ",
+   "titel": "Samba de Janeiro",
+   "interpret": "Bellini",
+   "jahr": 1997,
+   "art": "dance"
+  },
+  {
+   "id": "nZXRV4MezEw",
+   "titel": "Believe",
+   "interpret": "Cher",
+   "jahr": 1998,
+   "art": "dance"
+  },
+  {
+   "id": "C-u5WLJ9Yk4",
+   "titel": "...Baby One More Time",
+   "interpret": "Britney Spears",
+   "jahr": 1998,
+   "art": "pop"
+  },
+  {
+   "id": "68ugkg9RePc",
+   "titel": "Blue (Da Ba Dee)",
+   "interpret": "Eiffel 65",
+   "jahr": 1998,
+   "art": "dance"
+  },
+  {
+   "id": "NdYWuo9OFAw",
+   "titel": "Iris",
+   "interpret": "Goo Goo Dolls",
+   "jahr": 1998,
+   "art": "rock"
+  },
+  {
+   "id": "4fndeDfaWCg",
+   "titel": "I Want It That Way",
+   "interpret": "Backstreet Boys",
+   "jahr": 1999,
+   "art": "pop"
+  },
+  {
+   "id": "FrLequ6dUdM",
+   "titel": "No Scrubs",
+   "interpret": "TLC",
+   "jahr": 1999,
+   "art": "hiphop"
+  },
+  {
+   "id": "_CL6n0FJZpk",
+   "titel": "Still D.R.E.",
+   "interpret": "Dr. Dre",
+   "jahr": 1999,
+   "art": "hiphop"
+  },
+  {
+   "id": "A2VpR8HahKc",
+   "titel": "One More Time",
+   "interpret": "Daft Punk",
+   "jahr": 2000,
+   "art": "dance"
+  },
+  {
+   "id": "mMfxI3r_LyA",
+   "titel": "Lady (Hear Me Tonight)",
+   "interpret": "Modjo",
+   "jahr": 2000,
+   "art": "dance"
+  },
+  {
+   "id": "eJO5HU_7_1w",
+   "titel": "The Real Slim Shady",
+   "interpret": "Eminem",
+   "jahr": 2000,
+   "art": "hiphop"
+  },
+  {
+   "id": "YPwtJ89jes4",
+   "titel": "Can't Get You Out of My Head",
+   "interpret": "Kylie Minogue",
+   "jahr": 2001,
+   "art": "dance"
+  },
+  {
+   "id": "CSvFpBOe8eY",
+   "titel": "Chop Suey!",
+   "interpret": "System of a Down",
+   "jahr": 2001,
+   "art": "rock"
+  },
+  {
+   "id": "1cQh1ccqu8M",
+   "titel": "How You Remind Me",
+   "interpret": "Nickelback",
+   "jahr": 2001,
+   "art": "rock"
+  },
+  {
+   "id": "5NPBIwQyPWE",
+   "titel": "Complicated",
+   "interpret": "Avril Lavigne",
+   "jahr": 2002,
+   "art": "pop"
+  },
+  {
+   "id": "_Yhyp-_hX2s",
+   "titel": "Lose Yourself",
+   "interpret": "Eminem",
+   "jahr": 2002,
+   "art": "hiphop"
+  },
+  {
+   "id": "C4uXGzFZjqw",
+   "titel": "Ein Kompliment",
+   "interpret": "Sportfreunde Stiller",
+   "jahr": 2002,
+   "art": "rock",
+   "deutsch": true
+  },
+  {
+   "id": "0J2QdDbelmY",
+   "titel": "Seven Nation Army",
+   "interpret": "The White Stripes",
+   "jahr": 2003,
+   "art": "rock"
+  },
+  {
+   "id": "PWgvGjAhvIw",
+   "titel": "Hey Ya!",
+   "interpret": "OutKast",
+   "jahr": 2003,
+   "art": "hiphop"
+  },
+  {
+   "id": "YnopHCL1Jk8",
+   "titel": "Dragostea din tei",
+   "interpret": "O-Zone",
+   "jahr": 2003,
+   "art": "dance"
+  },
+  {
+   "id": "ViwtNLUqkMY",
+   "titel": "Crazy in Love",
+   "interpret": "Beyoncé",
+   "jahr": 2003,
+   "art": "hiphop"
+  },
+  {
+   "id": "gGdGFtwCNBE",
+   "titel": "Mr. Brightside",
+   "interpret": "The Killers",
+   "jahr": 2003,
+   "art": "rock"
+  },
+  {
+   "id": "3YxaaGgTQYM",
+   "titel": "Bring Me to Life",
+   "interpret": "Evanescence",
+   "jahr": 2003,
+   "art": "rock"
+  },
+  {
+   "id": "kXYiU_JCYtU",
+   "titel": "Numb",
+   "interpret": "Linkin Park",
+   "jahr": 2003,
+   "art": "rock"
+  },
+  {
+   "id": "WpYeekQkAdc",
+   "titel": "Where Is the Love?",
+   "interpret": "The Black Eyed Peas",
+   "jahr": 2003,
+   "art": "hiphop"
+  },
+  {
+   "id": "deDquONycuA",
+   "titel": "Symphonie",
+   "interpret": "Silbermond",
+   "jahr": 2004,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "ad8ukI7Z-b8",
+   "titel": "Perfekte Welle",
+   "interpret": "Juli",
+   "jahr": 2004,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "Soa3gO7tL-c",
+   "titel": "Boulevard of Broken Dreams",
+   "interpret": "Green Day",
+   "jahr": 2004,
+   "art": "rock"
+  },
+  {
+   "id": "d11xns8lE4w",
+   "titel": "Take Me Out",
+   "interpret": "Franz Ferdinand",
+   "jahr": 2004,
+   "art": "rock"
+  },
+  {
+   "id": "GxBSyx85Kp8",
+   "titel": "Yeah!",
+   "interpret": "Usher",
+   "jahr": 2004,
+   "art": "hiphop"
+  },
+  {
+   "id": "S_Sy5-sOodA",
+   "titel": "Durch den Monsun",
+   "interpret": "Tokio Hotel",
+   "jahr": 2005,
+   "art": "rock",
+   "deutsch": true
+  },
+  {
+   "id": "MztrwOamB5M",
+   "titel": "Nur ein Wort",
+   "interpret": "Wir sind Helden",
+   "jahr": 2005,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "HyHNuVaZJ-k",
+   "titel": "Feel Good Inc.",
+   "interpret": "Gorillaz",
+   "jahr": 2005,
+   "art": "hiphop"
+  },
+  {
+   "id": "6vwNcNOTVzY",
+   "titel": "Gold Digger",
+   "interpret": "Kanye West",
+   "jahr": 2005,
+   "art": "hiphop"
+  },
+  {
+   "id": "k85mRPqvMbE",
+   "titel": "Axel F",
+   "interpret": "Crazy Frog",
+   "jahr": 2005,
+   "art": "dance"
+  },
+  {
+   "id": "KUmZp8pR1uc",
+   "titel": "Rehab",
+   "interpret": "Amy Winehouse",
+   "jahr": 2006,
+   "art": "hiphop"
+  },
+  {
+   "id": "GemKqzILV4w",
+   "titel": "Chasing Cars",
+   "interpret": "Snow Patrol",
+   "jahr": 2006,
+   "art": "rock"
+  },
+  {
+   "id": "LyYAQHDMqfA",
+   "titel": "Das Beste",
+   "interpret": "Silbermond",
+   "jahr": 2006,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "CvBfHwUxHIk",
+   "titel": "Umbrella",
+   "interpret": "Rihanna",
+   "jahr": 2007,
+   "art": "hiphop"
+  },
+  {
+   "id": "cDoHZb9vCs4",
+   "titel": "Vom selben Stern",
+   "interpret": "Ich + Ich",
+   "jahr": 2007,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "cIfx8QiNXfs",
+   "titel": "Haus am See",
+   "interpret": "Peter Fox",
+   "jahr": 2008,
+   "art": "hiphop",
+   "deutsch": true
+  },
+  {
+   "id": "bESGLojNYSo",
+   "titel": "Poker Face",
+   "interpret": "Lady Gaga",
+   "jahr": 2008,
+   "art": "dance"
+  },
+  {
+   "id": "tAp9BKosZXs",
+   "titel": "I Kissed a Girl",
+   "interpret": "Katy Perry",
+   "jahr": 2008,
+   "art": "pop"
+  },
+  {
+   "id": "dvgZkm1xWPE",
+   "titel": "Viva la Vida",
+   "interpret": "Coldplay",
+   "jahr": 2008,
+   "art": "pop"
+  },
+  {
+   "id": "RF0HhrwIwp0",
+   "titel": "Sex on Fire",
+   "interpret": "Kings of Leon",
+   "jahr": 2008,
+   "art": "rock"
+  },
+  {
+   "id": "uSD4vsh1zDA",
+   "titel": "I Gotta Feeling",
+   "interpret": "The Black Eyed Peas",
+   "jahr": 2009,
+   "art": "dance"
+  },
+  {
+   "id": "iP6XpLQM2Cs",
+   "titel": "Tik Tok",
+   "interpret": "Kesha",
+   "jahr": 2009,
+   "art": "dance"
+  },
+  {
+   "id": "zudbz4hOcbc",
+   "titel": "When Love Takes Over",
+   "interpret": "David Guetta",
+   "jahr": 2009,
+   "art": "dance"
+  },
+  {
+   "id": "rYEDA3JcQqw",
+   "titel": "Rolling in the Deep",
+   "interpret": "Adele",
+   "jahr": 2010,
+   "art": "pop"
+  },
+  {
+   "id": "LjhCEhWiKXk",
+   "titel": "Just the Way You Are",
+   "interpret": "Bruno Mars",
+   "jahr": 2010,
+   "art": "pop"
+  },
+  {
+   "id": "QGJuMBdaqIw",
+   "titel": "Firework",
+   "interpret": "Katy Perry",
+   "jahr": 2010,
+   "art": "pop"
+  },
+  {
+   "id": "kffacxfA7G4",
+   "titel": "Baby",
+   "interpret": "Justin Bieber",
+   "jahr": 2010,
+   "art": "pop"
+  },
+  {
+   "id": "8UVNT4wvIGY",
+   "titel": "Somebody That I Used to Know",
+   "interpret": "Gotye",
+   "jahr": 2011,
+   "art": "pop"
+  },
+  {
+   "id": "kLVW82ryw2Q",
+   "titel": "Nur noch kurz die Welt retten",
+   "interpret": "Tim Bendzko",
+   "jahr": 2011,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "fWNaR-rxAic",
+   "titel": "Call Me Maybe",
+   "interpret": "Carly Rae Jepsen",
+   "jahr": 2011,
+   "art": "pop"
+  },
+  {
+   "id": "tg00YEETFzg",
+   "titel": "We Found Love",
+   "interpret": "Rihanna",
+   "jahr": 2011,
+   "art": "dance"
+  },
+  {
+   "id": "_ovdm2yX4MA",
+   "titel": "Levels",
+   "interpret": "Avicii",
+   "jahr": 2011,
+   "art": "dance"
+  },
+  {
+   "id": "4wOoLLDXbDY",
+   "titel": "Easy",
+   "interpret": "Cro",
+   "jahr": 2011,
+   "art": "hiphop",
+   "deutsch": true
+  },
+  {
+   "id": "9bZkp7q19f0",
+   "titel": "Gangnam Style",
+   "interpret": "Psy",
+   "jahr": 2012,
+   "art": "dance"
+  },
+  {
+   "id": "ktvTqknDobU",
+   "titel": "Radioactive",
+   "interpret": "Imagine Dragons",
+   "jahr": 2012,
+   "art": "rock"
+  },
+  {
+   "id": "RBumgq5yVrA",
+   "titel": "Let Her Go",
+   "interpret": "Passenger",
+   "jahr": 2012,
+   "art": "pop"
+  },
+  {
+   "id": "j09hpp3AxIE",
+   "titel": "Tage wie diese",
+   "interpret": "Die Toten Hosen",
+   "jahr": 2012,
+   "art": "rock",
+   "deutsch": true
+  },
+  {
+   "id": "u2pySXCmwpc",
+   "titel": "Einmal um die Welt",
+   "interpret": "Cro",
+   "jahr": 2012,
+   "art": "hiphop",
+   "deutsch": true
+  },
+  {
+   "id": "QK8mJJJvaes",
+   "titel": "Thrift Shop",
+   "interpret": "Macklemore",
+   "jahr": 2012,
+   "art": "hiphop"
+  },
+  {
+   "id": "2NiyrtYegso",
+   "titel": "Wake Me Up",
+   "interpret": "Avicii",
+   "jahr": 2013,
+   "art": "dance"
+  },
+  {
+   "id": "5NV6Rdv1a3I",
+   "titel": "Get Lucky",
+   "interpret": "Daft Punk",
+   "jahr": 2013,
+   "art": "dance"
+  },
+  {
+   "id": "haECT-SerHk",
+   "titel": "Atemlos durch die Nacht",
+   "interpret": "Helene Fischer",
+   "jahr": 2013,
+   "art": "schlager",
+   "deutsch": true
+  },
+  {
+   "id": "y6Sxv-sUYtM",
+   "titel": "Happy",
+   "interpret": "Pharrell Williams",
+   "jahr": 2013,
+   "art": "pop"
+  },
+  {
+   "id": "PVjiKRfKpPI",
+   "titel": "Take Me to Church",
+   "interpret": "Hozier",
+   "jahr": 2013,
+   "art": "rock"
+  },
+  {
+   "id": "My2FRPA3Gf8",
+   "titel": "Wrecking Ball",
+   "interpret": "Miley Cyrus",
+   "jahr": 2013,
+   "art": "pop"
+  },
+  {
+   "id": "hT_nvWreIhg",
+   "titel": "Counting Stars",
+   "interpret": "OneRepublic",
+   "jahr": 2013,
+   "art": "pop"
+  },
+  {
+   "id": "k9EYjn5f_nE",
+   "titel": "Auf uns",
+   "interpret": "Andreas Bourani",
+   "jahr": 2014,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "MtDPKJSsBgc",
+   "titel": "Au revoir",
+   "interpret": "Mark Forster",
+   "jahr": 2014,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "2vjPBrBU-TM",
+   "titel": "Chandelier",
+   "interpret": "Sia",
+   "jahr": 2014,
+   "art": "pop"
+  },
+  {
+   "id": "nfWlot6h_JM",
+   "titel": "Shake It Off",
+   "interpret": "Taylor Swift",
+   "jahr": 2014,
+   "art": "pop"
+  },
+  {
+   "id": "OPf0YbXqDm0",
+   "titel": "Uptown Funk",
+   "interpret": "Mark Ronson",
+   "jahr": 2014,
+   "art": "dance"
+  },
+  {
+   "id": "3ryohiCVq3M",
+   "titel": "Lieblingsmensch",
+   "interpret": "Namika",
+   "jahr": 2015,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "xyno53dCO7Q",
+   "titel": "Astronaut",
+   "interpret": "Sido",
+   "jahr": 2015,
+   "art": "hiphop",
+   "deutsch": true
+  },
+  {
+   "id": "1gDbpWC_9pE",
+   "titel": "Wie schön du bist",
+   "interpret": "Sarah Connor",
+   "jahr": 2015,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "YQHsXMglC9A",
+   "titel": "Hello",
+   "interpret": "Adele",
+   "jahr": 2015,
+   "art": "pop"
+  },
+  {
+   "id": "YqeW9_5kURI",
+   "titel": "Lean On",
+   "interpret": "Major Lazer",
+   "jahr": 2015,
+   "art": "dance"
+  },
+  {
+   "id": "60ItHLz5WEA",
+   "titel": "Faded",
+   "interpret": "Alan Walker",
+   "jahr": 2015,
+   "art": "dance"
+  },
+  {
+   "id": "pXRviuL6vMY",
+   "titel": "Stressed Out",
+   "interpret": "Twenty One Pilots",
+   "jahr": 2015,
+   "art": "rock"
+  },
+  {
+   "id": "uC08L4xxjNM",
+   "titel": "80 Millionen",
+   "interpret": "Max Giesinger",
+   "jahr": 2016,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "72UO0v5ESUo",
+   "titel": "Despacito",
+   "interpret": "Luis Fonsi",
+   "jahr": 2017,
+   "art": "dance"
+  },
+  {
+   "id": "JGwWNGJdvx8",
+   "titel": "Shape of You",
+   "interpret": "Ed Sheeran",
+   "jahr": 2017,
+   "art": "pop"
+  },
+  {
+   "id": "2Vv-BfVoq4g",
+   "titel": "Perfect",
+   "interpret": "Ed Sheeran",
+   "jahr": 2017,
+   "art": "pop"
+  },
+  {
+   "id": "BQ0mxQXmLsk",
+   "titel": "Havana",
+   "interpret": "Camila Cabello",
+   "jahr": 2017,
+   "art": "pop"
+  },
+  {
+   "id": "fKopy74weus",
+   "titel": "Thunder",
+   "interpret": "Imagine Dragons",
+   "jahr": 2017,
+   "art": "rock"
+  },
+  {
+   "id": "TSkVVVBS9k8",
+   "titel": "Was du Liebe nennst",
+   "interpret": "Bausa",
+   "jahr": 2017,
+   "art": "hiphop",
+   "deutsch": true
+  },
+  {
+   "id": "bo_efYhYU2A",
+   "titel": "Shallow",
+   "interpret": "Lady Gaga",
+   "jahr": 2018,
+   "art": "pop"
+  },
+  {
+   "id": "ApXoWvfEYVU",
+   "titel": "Sunflower",
+   "interpret": "Post Malone",
+   "jahr": 2018,
+   "art": "hiphop"
+  },
+  {
+   "id": "w2Ov5jzm3j8",
+   "titel": "Old Town Road",
+   "interpret": "Lil Nas X",
+   "jahr": 2018,
+   "art": "hiphop"
+  },
+  {
+   "id": "bCuhuePlP8o",
+   "titel": "Someone You Loved",
+   "interpret": "Lewis Capaldi",
+   "jahr": 2018,
+   "art": "pop"
+  },
+  {
+   "id": "uSbxCX2LVps",
+   "titel": "Cordula Grün",
+   "interpret": "Josh.",
+   "jahr": 2018,
+   "art": "schlager",
+   "deutsch": true
+  },
+  {
+   "id": "Fo3DAhiNKQo",
+   "titel": "Roller",
+   "interpret": "Apache 207",
+   "jahr": 2019,
+   "art": "hiphop",
+   "deutsch": true
+  },
+  {
+   "id": "qkrrqTEH_zg",
+   "titel": "Vincent",
+   "interpret": "Sarah Connor",
+   "jahr": 2019,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "J7p4bzqLvCw",
+   "titel": "Blinding Lights",
+   "interpret": "The Weeknd",
+   "jahr": 2019,
+   "art": "dance"
+  },
+  {
+   "id": "q0hyYWKXF0Q",
+   "titel": "Dance Monkey",
+   "interpret": "Tones and I",
+   "jahr": 2019,
+   "art": "dance"
+  },
+  {
+   "id": "DyDfgMOUjCI",
+   "titel": "Bad Guy",
+   "interpret": "Billie Eilish",
+   "jahr": 2019,
+   "art": "pop"
+  },
+  {
+   "id": "E07s5ZYygMg",
+   "titel": "Watermelon Sugar",
+   "interpret": "Harry Styles",
+   "jahr": 2019,
+   "art": "pop"
+  },
+  {
+   "id": "0rUO0pxJKdw",
+   "titel": "Dynamite",
+   "interpret": "BTS",
+   "jahr": 2020,
+   "art": "dance"
+  },
+  {
+   "id": "mRD0-GxqHVo",
+   "titel": "Heat Waves",
+   "interpret": "Glass Animals",
+   "jahr": 2020,
+   "art": "pop"
+  },
+  {
+   "id": "E3tCHMagPOY",
+   "titel": "Levitating",
+   "interpret": "Dua Lipa",
+   "jahr": 2020,
+   "art": "dance"
+  },
+  {
+   "id": "QN1odfjtMoo",
+   "titel": "Zitti e buoni",
+   "interpret": "Måneskin",
+   "jahr": 2021,
+   "art": "rock"
+  },
+  {
+   "id": "ZmDBbnmKpqQ",
+   "titel": "Drivers License",
+   "interpret": "Olivia Rodrigo",
+   "jahr": 2021,
+   "art": "pop"
+  },
+  {
+   "id": "gNi_6U5Pm_o",
+   "titel": "Good 4 U",
+   "interpret": "Olivia Rodrigo",
+   "jahr": 2021,
+   "art": "rock"
+  },
+  {
+   "id": "kTJczUoc26U",
+   "titel": "Stay",
+   "interpret": "The Kid Laroi",
+   "jahr": 2021,
+   "art": "hiphop"
+  },
+  {
+   "id": "H5v3kku4y6Q",
+   "titel": "As It Was",
+   "interpret": "Harry Styles",
+   "jahr": 2022,
+   "art": "pop"
+  },
+  {
+   "id": "e_zUS8405UU",
+   "titel": "Wildberry Lillet",
+   "interpret": "Nina Chuba",
+   "jahr": 2022,
+   "art": "hiphop",
+   "deutsch": true
+  },
+  {
+   "id": "JyNSLuDQtVQ",
+   "titel": "Zukunft Pink",
+   "interpret": "Peter Fox",
+   "jahr": 2022,
+   "art": "hiphop",
+   "deutsch": true
+  },
+  {
+   "id": "IXXxciRUMzE",
+   "titel": "About Damn Time",
+   "interpret": "Lizzo",
+   "jahr": 2022,
+   "art": "dance"
+  },
+  {
+   "id": "b1kbLwvqugk",
+   "titel": "Anti-Hero",
+   "interpret": "Taylor Swift",
+   "jahr": 2022,
+   "art": "pop"
+  },
+  {
+   "id": "CQLsdm1ZYAw",
+   "titel": "Calm Down",
+   "interpret": "Rema",
+   "jahr": 2022,
+   "art": "hiphop"
+  },
+  {
+   "id": "NN1f066QTMU",
+   "titel": "I'm Good (Blue)",
+   "interpret": "David Guetta",
+   "jahr": 2022,
+   "art": "dance"
+  },
+  {
+   "id": "G7KNmW9a75Y",
+   "titel": "Flowers",
+   "interpret": "Miley Cyrus",
+   "jahr": 2023,
+   "art": "pop"
+  },
+  {
+   "id": "4lD0-1Uplms",
+   "titel": "Tattoo",
+   "interpret": "Loreen",
+   "jahr": 2023,
+   "art": "dance"
+  },
+  {
+   "id": "rNrgQm5z07U",
+   "titel": "Cha Cha Cha",
+   "interpret": "Käärijä",
+   "jahr": 2023,
+   "art": "dance"
+  },
+  {
+   "id": "0nYDnTTJgFI",
+   "titel": "Komet",
+   "interpret": "Udo Lindenberg",
+   "jahr": 2023,
+   "art": "pop",
+   "deutsch": true
+  },
+  {
+   "id": "LMzAssOr2zE",
+   "titel": "Friesenjung",
+   "interpret": "Ski Aggu",
+   "jahr": 2023,
+   "art": "hiphop",
+   "deutsch": true
+  },
+  {
+   "id": "eVli-tstM5E",
+   "titel": "Espresso",
+   "interpret": "Sabrina Carpenter",
+   "jahr": 2024,
+   "art": "pop"
+  },
+  {
+   "id": "t7bQwwqW-Hc",
+   "titel": "A Bar Song (Tipsy)",
+   "interpret": "Shaboozey",
+   "jahr": 2024,
+   "art": "hiphop"
+  },
+  {
+   "id": "V9PVRfjEBTI",
+   "titel": "Birds of a Feather",
+   "interpret": "Billie Eilish",
+   "jahr": 2024,
+   "art": "pop"
+  },
+  {
+   "id": "238Z4YaAr1g",
+   "titel": "Texas Hold 'Em",
+   "interpret": "Beyoncé",
+   "jahr": 2024,
+   "art": "pop"
+  },
+  {
+   "id": "ETZ96rSw25g",
+   "titel": "Baller",
+   "interpret": "Abor & Tynna",
+   "jahr": 2025,
+   "art": "dance",
+   "deutsch": true
+  }
+ ]
+}
