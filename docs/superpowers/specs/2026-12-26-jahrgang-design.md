@@ -12,7 +12,9 @@ Ein Partyspiel für Gruppen: Ein Song läuft, das Team schätzt das Erscheinungs
 - Musik kommt von YouTube bzw. YouTube Music. Spotify entfällt.
 - Niemand kennt den Song vor der Auflösung, auch der DJ nicht.
 - Die App heißt Mr.Sound und ist eine installierbare PWA wie Morgenblick.
-- Gespielt werden bekannte Top-Hits, filterbar nach Kategorien.
+- Gespielt werden bekannte Top-Hits, filterbar nach Kategorien. Einstellbar sind bis zu 100 Songs je Jahrzehnt.
+- Eine eigene Playlist lässt sich nutzen.
+- Songs sollen sofort starten.
 
 ## Ziele
 
@@ -61,8 +63,8 @@ Für die Klasse:
 ## Ablauf am Tisch
 
 1. „Song starten“ antippen, Handy umdrehen.
-2. Der Player wird erst erzeugt, wenn das Handy mit dem Display nach unten liegt. Ohne Lagesensor startet er nach einem kurzen Countdown.
-3. Handy hochnehmen: Sobald das Display nach oben zeigt, wird der Player sofort entfernt und die Zeitleiste erscheint. Kurzes Wackeln und Schräghalten stoppen den Song nicht.
+2. Der Player lädt den Song vor, während das Team sich bereit macht. Zu sehen ist er erst, wenn das Handy mit dem Display nach unten liegt, und erst dann spielt er. Ohne Lagesensor startet er nach einem kurzen Countdown. Ein gesperrtes Video fällt schon beim Vorladen auf und wird übersprungen, höchstens fünf nacheinander.
+3. Handy hochnehmen: Sobald das Display nach oben zeigt, verschwindet der Player sofort und die Zeitleiste erscheint. Kurzes Wackeln und Schräghalten stoppen den Song nicht.
 4. Lücke wählen, Einspruch abfragen, auflösen. „Nochmal hören“ geht bis zur Auflösung.
 
 ## Ablauf in der Klasse
@@ -76,8 +78,16 @@ Für die Klasse:
 
 - Startliste „Top-Hits“ quer durch die Jahrzehnte, filterbar nach Jahrzehnt, Musikrichtung (Pop, Rock, Hip-Hop & R&B, Dance & Disco, Schlager & Party) und Sprache.
 - Das Jahr ist das der Erstveröffentlichung, nicht das des Videos. Jedes Jahr wird gegen eine zweite Quelle geprüft, strittige Songs fliegen raus.
-- Jedes Video wird darauf geprüft, ob es sich einbetten lässt, und einmal wirklich angespielt. Ländersperren zeigen sich erst dabei.
+- Die Reihenfolge der Startliste ist die Bekanntheit: zuerst von Hand ausgewählte große Hits, dann nach Aufrufen der deutschen Wikipedia-Artikel und Zahl der Sprachfassungen. „Top-Songs je Jahrzehnt“ nimmt nach den anderen Filtern die ersten N jedes Jahrzehnts.
+- Zu jedem Video wird geprüft, ob Titel und Interpret passen. Wirklich angespielt wurden nur die ersten rund 240 Songs. Ländersperren zeigen sich erst beim Abspielen, deshalb überspringt die App gesperrte Songs.
 - Eigene Listen: Link, Titel, Interpret, Jahr. Gespeichert wird im Browser, Export und Import als Datei.
+
+## Eigene Playlist
+
+- Eine Webseite kann nicht in andere Apps hineinsehen. Der kürzeste Weg ist das Teilen-Menü (`share_target` im Manifest, nur Android und nur installiert), sonst der kopierte Link.
+- Der YouTube-Player nennt nur die Kennungen, höchstens 200, und nur bei öffentlichen oder nicht gelisteten Playlists. Titel und Kanal kommen von noembed.com, die Jahre von Wikidata, 40 Songs je Anfrage.
+- Was Wikidata nicht kennt, sucht die App bei MusicBrainz, höchstens eine Anfrage je Sekunde: erst die Single, dann die früheste Aufnahme. Die Aufnahme zählt nur, wenn sie mehr als zwei Jahre älter ist. Der Dienst ist oft überlastet, dann hört die Suche nach zwei Fragen ohne Antwort auf und sagt es. Kleinere Abstände sind meist Tippfehler oder das Album vor der Single.
+- Songs ohne Jahr bleiben draußen, bis jemand es einträgt.
 
 ## Bleibt dem Bauenden überlassen
 

@@ -8,11 +8,13 @@ export const ARTEN = { pop: 'Pop', rock: 'Rock', hiphop: 'Hip-Hop & R&B', dance:
 
 export const jahrzehnt = song => Math.floor(song.jahr / 10) * 10;
 
-// Leere Auswahl heißt: alles.
-export function filtere(songs, { jahrzehnte = [], arten = [], sprache = 'alle' } = {}) {
+// Leere Auswahl heißt: alles. Die Liste ist nach Bekanntheit geordnet, top nimmt je Jahrzehnt die ersten.
+export function filtere(songs, { jahrzehnte = [], arten = [], sprache = 'alle', top = Infinity } = {}) {
+  const zahl = {};
   return songs.filter(s => (!jahrzehnte.length || jahrzehnte.includes(jahrzehnt(s)))
     && (!arten.length || arten.includes(s.art))
-    && (sprache === 'alle' || (sprache === 'deutsch') === Boolean(s.deutsch)));
+    && (sprache === 'alle' || (sprache === 'deutsch') === Boolean(s.deutsch))
+    && (zahl[jahrzehnt(s)] = (zahl[jahrzehnt(s)] ?? 0) + 1) <= top);
 }
 
 export function videoKennung(text) {

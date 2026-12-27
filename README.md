@@ -14,6 +14,16 @@ Spielen: https://felixziesche.github.io/mrsound/
 
 **Regeln:** Jedes Team startet mit einer Karte und zwei Chips. Vor der Auflösung darf ein anderes Team mit einem Chip Einspruch erheben und eine andere Stelle wählen. Liegt nur der Einspruch richtig, geht die Karte an dieses Team. Wer zuerst das Ziel erreicht, gewinnt.
 
+**Songauswahl:** Jahrzehnte, Musikrichtung und Sprache lassen sich kombinieren. „Top-Songs je Jahrzehnt“ legt fest, wie viele der bekanntesten Songs mitspielen, von 10 bis 100.
+
+## Eigene Playlist
+
+„Eigene Playlist nutzen“ liest eine Playlist von YouTube oder YouTube Music ein, höchstens 200 Songs. Sie muss „Öffentlich“ oder „Nicht gelistet“ sein. „Songs, die ich mag“ ist immer privat und geht deshalb nicht.
+
+Auf Android geht es auch über das Teilen-Menü: Mr.Sound installieren, in der Musik-App die Playlist teilen und Mr.Sound antippen.
+
+Die Kennungen liefert der YouTube-Player, die Titel noembed.com, die Jahre Wikidata und MusicBrainz. Die Jahre können danebenliegen und lassen sich vor dem Speichern ändern. Die Liste bleibt im Browser.
+
 ## Am Rechner ausprobieren
 
 ```bash
@@ -30,7 +40,11 @@ bash tests/laufen.sh
 
 ## Songliste ändern
 
-Songs stehen in `werkzeug/wunschliste.txt`. Das Werkzeug gleicht die Jahre mit MusicBrainz und Wikidata ab, prüft, ob sich das Video einbetten lässt, und schreibt `daten/startliste.json`. Was nicht passt, listet es mit Grund auf.
+Songs stehen in `werkzeug/wunschliste.txt`, je Jahrzehnt die bekannteren weiter oben. Ganz vorn stehen von Hand ausgewählte große Hits, danach entscheiden vor allem die Aufrufe der deutschen Wikipedia-Artikel und die Zahl der Sprachfassungen.
+
+Das Jahr ist das der Erstveröffentlichung der gespielten Aufnahme. Erscheint ein Song erst auf dem Album und später als Single, zählt das Album. Das Werkzeug vergleicht Wikidata, MusicBrainz und die Infoboxen der deutschen und englischen Wikipedia. Es übernimmt ein Jahr, wenn drei Quellen es nennen oder zwei und keine widerspricht. Steht in der letzten Spalte ein Strich, ist das Jahr von Hand festgelegt und wird nicht geprüft.
+
+Über noembed.com prüft das Werkzeug außerdem, ob das Video zum Song passt, und schreibt dann `daten/startliste.json`. Was nicht passt, listet es mit Grund auf. Videos, die in Deutschland gesperrt sind, stehen in `werkzeug/gesperrt.txt`.
 
 ```bash
 python3 werkzeug/startliste.py

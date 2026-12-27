@@ -1,10 +1,11 @@
 // Musikhandy für die Beamer-Variante. Kennt nur die Reihenfolge der Videos, keine Titel und keine Jahre.
 import { hoere, MELDUNG } from './hoeren.js';
+import { bereiteVor } from './player.js';
 import { entpacke } from './uebergabe.js';
 import { bart, faerbeLeiste, lies, meldeAppAn, merke } from './teile.js';
 
 const app = document.getElementById('app');
-let plan = null, platz = 0, zustand = 'neu';
+let plan = null, platz = 0, zustand = 'neu', hoert = false;
 
 function lade() {
   plan = entpacke(location.hash);
@@ -42,6 +43,13 @@ function zeichne() {
       <button class="${gehoert || gesperrt ? 'haupt' : ''}" type="button" data-schritt="1">Weiter zu Song ${nummer + 1}</button>
       ${platz ? `<button class="leise" type="button" data-schritt="-1">Zurück zu Song ${nummer - 1}</button>` : ''}
     </div></section>`;
+  // Der Song lädt schon jetzt unsichtbar vor. Eine Sperre fällt so oft vor dem Umdrehen auf.
+  const kennung = plan.kennungen[platz];
+  bereiteVor(kennung, { gesperrt() {
+    if (hoert || zustand !== 'neu' || plan.kennungen[platz] !== kennung) return;
+    zustand = 'gesperrt';
+    zeichne();
+  } });
 }
 
 app.addEventListener('click', e => {
@@ -49,7 +57,8 @@ app.addEventListener('click', e => {
   if (!knopf) return;
   if (knopf.dataset.schritt) springe(Number(knopf.dataset.schritt));
   else if ('hoeren' in knopf.dataset) {
-    hoere(app, { videoId: plan.kennungen[platz], nummer: plan.nummer + platz, fertig(was) { zustand = was; zeichne(); } });
+    hoert = true;
+    hoere(app, { videoId: plan.kennungen[platz], nummer: plan.nummer + platz, fertig(was) { hoert = false; zustand = was; zeichne(); } });
   }
 });
 addEventListener('hashchange', lade);

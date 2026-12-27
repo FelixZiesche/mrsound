@@ -4,19 +4,22 @@
 Aufruf:  python3 werkzeug/startliste.py [Zwischenspeicher.json]
 
 Ein Song kommt nur in die Liste, wenn
-- Wikidata oder die Zeile selbst (letzte Spalte) eine Video-Kennung kennt,
-- MusicBrainz und die Wunschliste dasselbe Jahr nennen und Wikidata nicht widerspricht,
-- YouTube das Einbetten erlaubt, das Video zum Song passt und nicht in werkzeug/gesperrt.txt steht.
+- sein Jahr stimmt: Von Wikidata, MusicBrainz, deutscher und englischer Wikipedia nennen es mindestens drei,
+  oder zwei und keine Quelle widerspricht. Steht statt des Wikidata-Eintrags ein Strich, ist das Jahr von Hand geprüft,
+- noembed.com das Video kennt, es zum Song passt und nicht in werkzeug/gesperrt.txt steht.
 Alles andere wird mit Grund ausgegeben und weggelassen.
+Die Reihenfolge bleibt: Bekanntere Songs stehen in der Wunschliste weiter oben, „Top-Songs je Jahrzehnt“ zählt danach.
 """
 import json
 import re
+import socket
 import sys
 import time
 import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 ORDNER = Path(__file__).resolve().parent.parent
@@ -25,161 +28,172 @@ SPEICHER = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 GESPERRT = {z for z in (ORDNER / 'werkzeug' / 'gesperrt.txt').read_text().split('\n') if z and z[0] != '#'}
 gemerkt = json.loads(SPEICHER.read_text()) if SPEICHER and SPEICHER.exists() else {}
 
+# IPv4 zuerst: Python probiert die Adressen nacheinander und hängt minutenlang, wenn IPv6 im Netz nicht geht.
+_alle_adressen = socket.getaddrinfo
+socket.getaddrinfo = lambda *a, **k: sorted(_alle_adressen(*a, **k), key=lambda adresse: adresse[0] != socket.AF_INET)
+
 
 def sichere():
     if SPEICHER:
-        SPEICHER.write_text(json.dumps(gemerkt))
+        SPEICHER.write_text(json.dumps(gemerkt, ensure_ascii=False))
 
 
-def hole(adresse):
-    """JSON holen, Antworten merken. Bei 4xx kommt der Statuscode zurück."""
-    if adresse in gemerkt:
-        return gemerkt[adresse]
+def hole(adresse, **werte):
+    """JSON holen. Bei 4xx kommt der Statuscode zurück, bei Überlastung wartet die Funktion wie verlangt."""
+    adresse = f'{adresse}?{urllib.parse.urlencode(werte)}'
     for versuch in range(40):
         try:
             with urllib.request.urlopen(urllib.request.Request(adresse, headers=KENNUNG), timeout=60) as antwort:
-                ergebnis = json.load(antwort)
-            break
+                return json.load(antwort)
         except urllib.error.HTTPError as fehler:
-            if fehler.code in (429, 500, 502, 503, 504) and versuch < 39:
-                time.sleep(max(1.5, float(fehler.headers.get('Retry-After') or 0)))  # MusicBrainz ist oft ausgelastet
-                continue
-            ergebnis = fehler.code
-            break
-    if not (isinstance(ergebnis, int) and ergebnis >= 429):
-        gemerkt[adresse] = ergebnis
-        if len(gemerkt) % 5 == 0:
-            sichere()
-    return ergebnis
+            if fehler.code not in (429, 500, 502, 503, 504):
+                return fehler.code
+            time.sleep(1 + max(1, float(fehler.headers.get('Retry-After') or 0)))
+        except OSError:  # Verbindung abgebrochen oder Zeit abgelaufen
+            time.sleep(5)
+    raise SystemExit(f'Keine Antwort: {adresse[:120]}')
+
+
+def fehlende(art, schluessel):
+    """Der Vorrat einer Art und die Schlüssel, die darin noch fehlen."""
+    vorrat = gemerkt.setdefault(art, {})
+    return vorrat, [s for s in dict.fromkeys(schluessel) if s not in vorrat]
 
 
 def schlicht(text):
     text = unicodedata.normalize('NFKD', text.lower().replace('ß', 'ss').replace('&', 'and'))
-    return re.sub(r'[^a-z0-9]', '', text)
+    return re.sub(r'(?<=[aou])e|[^a-z0-9]', '', text) # König = Koenig
 
 
 def aehnlich(a, b):
-    a, b = schlicht(a), schlicht(b)
+    a, b = (schlicht(re.sub(r'^the ', '', x, flags=re.I)) for x in (a, b))
     return bool(a and b) and (a in b or b in a)
 
 
 def lies_wunschliste():
     for zeile in (ORDNER / 'werkzeug' / 'wunschliste.txt').read_text().splitlines():
         if zeile.strip() and not zeile.startswith('#'):
-            titel, interpret, jahr, art, sprache, *video = [t.strip() for t in zeile.split('|')]
-            yield titel, interpret, int(jahr), art, sprache, video
+            titel, interpret, jahr, art, sprache, video, eintrag = [t.strip() for t in zeile.split(' | ')]
+            yield titel, interpret, int(jahr), art, sprache, video, eintrag
 
 
-def wikidata(titel):
-    """Alle Einträge zu den Titeln: [(Titel, Interpret, Jahr oder None, Kennung)]."""
-    treffer = []
-    for i in range(0, len(titel), 40):
-        werte = ' '.join(f'{json.dumps(t, ensure_ascii=False)}@{s}' for t in titel[i:i + 40] for s in ('en', 'de', 'mul'))
-        frage = f'''SELECT ?t ?pl ?y (MIN(YEAR(?d)) AS ?jahr) WHERE {{
-          VALUES ?t {{ {werte} }} ?item rdfs:label ?t; wdt:P1651 ?y; wdt:P175 ?p.
-          ?p rdfs:label ?pl. FILTER(LANG(?pl) IN ("en","de","mul"))
-          OPTIONAL {{ ?item wdt:P577 ?d }} }} GROUP BY ?t ?pl ?y'''
-        antwort = hole('https://query.wikidata.org/sparql?' + urllib.parse.urlencode({'query': frage, 'format': 'json'}))
-        for b in antwort['results']['bindings']:
-            treffer.append((b['t']['value'], b['pl']['value'], int(b['jahr']['value']) if 'jahr' in b else None, b['y']['value']))
+def wikidata(eintraege):
+    """{Eintrag: {jahr, mb: [Kennungen], de: Artikel, en: Artikel}}"""
+    vorrat, offen = fehlende('wikidata', eintraege)
+    for i in range(0, len(offen), 150):
+        frage = f'''SELECT ?e (MIN(YEAR(?d)) AS ?jahr) (GROUP_CONCAT(DISTINCT ?m) AS ?mb) (SAMPLE(?dt) AS ?de) (SAMPLE(?et) AS ?en) WHERE {{
+          VALUES ?e {{ {' '.join('wd:' + e for e in offen[i:i + 150])} }}
+          OPTIONAL {{ ?e wdt:P577 ?d }} OPTIONAL {{ ?e wdt:P436 ?m }}
+          OPTIONAL {{ ?da schema:about ?e; schema:isPartOf <https://de.wikipedia.org/>; schema:name ?dt }}
+          OPTIONAL {{ ?ea schema:about ?e; schema:isPartOf <https://en.wikipedia.org/>; schema:name ?et }} }} GROUP BY ?e'''
+        for b in hole('https://query.wikidata.org/sparql', query=frage, format='json')['results']['bindings']:
+            wert = {k: v['value'] for k, v in b.items()}
+            vorrat[wert['e'].rsplit('/', 1)[1]] = {'jahr': int(wert['jahr']) if wert.get('jahr') else None,
+                                                   'mb': wert.get('mb', '').split(), 'de': wert.get('de'), 'en': wert.get('en')}
         time.sleep(1)
-    return treffer
+    return vorrat
 
 
-def sauber(text):
-    return re.sub(r'(["\\])', r'\\\1', text)
+def infoboxen(sprache, artikel):
+    """{Artikel: Text der Zeile „Veröffentlichung“ in der Infobox}"""
+    vorrat, offen = fehlende(sprache, artikel)
+    zeile = r'\|\s*(?:Veröffentlichung|VÖ|Erscheinungsdatum|Jahr|released|published)\s*=\s*(.*?)(?=\n\s*\||\n\}\})'
+    for i in range(0, len(offen), 50):
+        antwort = hole(f'https://{sprache}.wikipedia.org/w/api.php', action='query', format='json', formatversion=2, prop='revisions',
+                       rvprop='content', rvslots='main', rvsection=0, titles='|'.join(offen[i:i + 50]))
+        for seite in antwort['query']['pages']:
+            text = seite['revisions'][0]['slots']['main']['content'] if seite.get('revisions') else ''
+            fund = re.search(zeile, text, re.S | re.I)
+            vorrat[seite['title']] = fund.group(1)[:200] if fund else ''
+        sichere()
+        time.sleep(3)
+    return vorrat
 
 
-def singles(wunsch, je=12):
-    """Erscheinungsjahre der Singles laut MusicBrainz, mehrere Songs je Anfrage: {(Titel, Interpret): Jahr}."""
-    jahre = {}
-    for i in range(0, len(wunsch), je):
-        teil = wunsch[i:i + je]
-        frage = ' OR '.join(f'(releasegroup:"{sauber(w[0])}" AND artist:"{sauber(w[1])}" AND primarytype:single)' for w in teil)
-        adresse = 'https://musicbrainz.org/ws/2/release-group?' + urllib.parse.urlencode({'query': frage, 'fmt': 'json', 'limit': 100})
-        neu = adresse not in gemerkt
-        antwort = hole(adresse)
-        if neu:
-            time.sleep(1.1)
-        if isinstance(antwort, int):
-            continue
-        for g in antwort['release-groups']:
-            datum = g.get('first-release-date', '')[:4]
-            for w in teil:
-                if datum.isdigit() and schlicht(g['title']).startswith(schlicht(w[0])) \
-                        and any(aehnlich(k['name'], w[1]) for k in g.get('artist-credit', []) if 'name' in k):
-                    jahre[w[:2]] = min(int(datum), jahre.get(w[:2], 9999))
-    return jahre
-
-
-def musicbrainz(titel, interpret):
-    """Frühestes Jahr, das MusicBrainz für diese Aufnahme kennt."""
-    frage = f'recording:"{sauber(titel)}" AND artist:"{sauber(interpret)}"'
-    adresse = 'https://musicbrainz.org/ws/2/recording?' + urllib.parse.urlencode({'query': frage, 'fmt': 'json', 'limit': 100})
-    neu = adresse not in gemerkt
-    antwort = hole(adresse)
-    if neu:
+def musicbrainz(kennungen):
+    """{Kennung der Single: Jahr der ersten Veröffentlichung oder ''}, eine Anfrage je Sekunde"""
+    vorrat, offen = fehlende('mb', kennungen)
+    for i, kennung in enumerate(offen):
+        antwort = hole(f'https://musicbrainz.org/ws/2/release-group/{kennung}', fmt='json')
+        vorrat[kennung] = (antwort.get('first-release-date') or '')[:4] if isinstance(antwort, dict) else ''
+        if i % 20 == 0:
+            sichere()
         time.sleep(1.1)
-    if isinstance(antwort, int):
-        return None
-    jahre = [int(a['first-release-date'][:4]) for a in antwort['recordings']
-             if a.get('first-release-date') and schlicht(a['title']).startswith(schlicht(titel))
-             and any(aehnlich(k['name'], interpret) for k in a.get('artist-credit', []) if 'name' in k)]
-    return min(jahre, default=None)
+    return vorrat
 
 
-def video_passt(kennung, titel, interpret):
-    """None, wenn das Video einbettbar ist und zum Song passt, sonst der Grund."""
+def videos(kennungen):
+    """{Video-Kennung: {title, author_name} oder {error}}"""
+    vorrat, offen = fehlende('video', kennungen)
+    for i, kennung in enumerate(offen):
+        antwort = hole('https://noembed.com/embed', url=f'https://www.youtube.com/watch?v={kennung}')
+        vorrat[kennung] = {k: antwort.get(k) for k in ('title', 'author_name', 'error')} if isinstance(antwort, dict) else {'error': antwort}
+        if i % 20 == 0:
+            sichere()
+        time.sleep(.4)
+    return vorrat
+
+
+def stimmen(eintrag, wd, mb, boxen):
+    """Welche Quelle nennt welches Jahr?"""
+    daten, aus = wd.get(eintrag, {}), {}
+    if daten.get('jahr'):
+        aus['Wikidata'] = daten['jahr']
+    singles = [int(mb[m]) for m in daten.get('mb', [])[:2] if mb.get(m)]
+    if singles:
+        aus['MusicBrainz'] = min(singles)
+    for sprache, box in boxen.items():
+        jahre = re.findall(r'(?<!\d)((?:19|20)\d\d)(?!\d)', box.get(daten.get(sprache), ''))
+        if jahre:
+            aus[f'Wikipedia {sprache}'] = int(min(jahre))
+    return aus
+
+
+def jahr_stimmt(jahr, quellen):
+    dafuer = sum(j == jahr for j in quellen.values())
+    return dafuer >= 3 or (dafuer == 2 and len(quellen) == 2)
+
+
+def video_passt(kennung, titel, interpret, video):
+    """None, wenn das Video zum Song passt, sonst der Grund."""
     if kennung in GESPERRT:
         return 'spielt in Deutschland nicht'
-    antwort = hole('https://www.youtube.com/oembed?' + urllib.parse.urlencode({'format': 'json', 'url': f'https://www.youtube.com/watch?v={kennung}'}))
-    if isinstance(antwort, int):
-        return {401: 'Einbetten gesperrt', 403: 'Einbetten gesperrt'}.get(antwort, f'nicht abrufbar ({antwort})')
-    if not aehnlich(titel, antwort['title']):
-        return f'anderes Video: {antwort["title"]}'
-    if not (aehnlich(interpret, antwort['title']) or aehnlich(interpret, antwort['author_name'])):
-        return f'anderer Kanal: {antwort["author_name"]}'
+    if not video.get('title'):
+        return f'nicht abrufbar ({video.get("error")})'
+    if not aehnlich(titel, video['title']):
+        return f'anderes Video: {video["title"]}'
+    if not any(aehnlich(name, video[feld] or '') for name in [interpret, *re.split(r' & |, ', interpret)] for feld in ('title', 'author_name')):
+        return f'anderer Kanal: {video["author_name"]}'
     return None
 
 
 def main():
     wunsch = list(lies_wunschliste())
-    eintraege = wikidata([w[0] for w in wunsch])
-    mit_video = {e[0] for e in eintraege}
-    single = singles([w for w in wunsch if w[0] in mit_video] + [w for w in wunsch if w[0] not in mit_video and w[5]])
-    songs, weg = [], []
-    for titel, interpret, jahr, art, sprache, video in wunsch:
-        passend = [e for e in eintraege if e[0] == titel and aehnlich(e[1], interpret)]
-        kennungen = list(dict.fromkeys(video + [e[3] for e in passend]))
-        name = f'{titel} – {interpret}'
-        if not kennungen:
-            weg.append(f'{name}: keine Video-Kennung')
-            continue
-        wd = min((e[2] for e in passend if e[2]), default=None)
-        mb = single.get((titel, interpret))
-        if mb != jahr and wd in (None, jahr):  # keine Single oder erst später ausgekoppelt: Aufnahmen einzeln prüfen
-            mb = musicbrainz(titel, interpret)
-        if mb != jahr or (wd and wd != jahr):
-            weg.append(f'{name}: Jahr strittig (Liste {jahr}, Wikidata {wd}, MusicBrainz {mb})')
-            continue
-        gruende = []
-        for kennung in kennungen:
-            grund = video_passt(kennung, titel, interpret)
-            if not grund:
-                songs.append({'id': kennung, 'titel': titel, 'interpret': interpret, 'jahr': jahr, 'art': art, **({'deutsch': True} if sprache == 'de' else {})})
-                break
-            gruende.append(f'{kennung} {grund}')
-        else:
-            weg.append(f'{name}: {"; ".join(gruende)}')
+    wd = wikidata([w[6] for w in wunsch if w[6] != '-'])
+    genutzt = [wd[w[6]] for w in wunsch if w[6] in wd]
+    boxen = {s: infoboxen(s, [e[s] for e in genutzt if e[s]]) for s in ('de', 'en')}
+    # MusicBrainz antwortet langsam und wird deshalb nur gefragt, wenn sich die anderen drei nicht einig sind
+    strittig = [wd[w[6]] for w in wunsch if w[6] in wd and not jahr_stimmt(w[2], stimmen(w[6], wd, {}, boxen))]
+    mb = musicbrainz([m for e in strittig for m in e['mb'][:2]])
+    video = videos([w[5] for w in wunsch if w[5] not in GESPERRT])
     sichere()
+    songs, weg = [], []
+    for titel, interpret, jahr, art, sprache, kennung, eintrag in wunsch:
+        grund = video_passt(kennung, titel, interpret, video.get(kennung, {}))
+        quellen = stimmen(eintrag, wd, mb, boxen)
+        if not grund and eintrag != '-' and not jahr_stimmt(jahr, quellen):
+            grund = f'Jahr strittig (Liste {jahr}, {quellen})'
+        if grund:
+            weg.append(f'{titel} – {interpret}: {grund}')
+        else:
+            songs.append({'id': kennung, 'titel': titel, 'interpret': interpret, 'jahr': jahr, 'art': art, **({'deutsch': True} if sprache == 'de' else {})})
     ziel = ORDNER / 'daten' / 'startliste.json'
     ziel.parent.mkdir(exist_ok=True)
-    ziel.write_text(json.dumps({'name': 'Top-Hits', 'songs': songs}, ensure_ascii=False, indent=1) + '\n')
+    zeilen = ',\n'.join('  ' + json.dumps(s, ensure_ascii=False) for s in songs)
+    ziel.write_text(f'{{ "name": "Top-Hits", "songs": [\n{zeilen}\n] }}\n')
     print(f'{len(songs)} Songs übernommen, {len(weg)} weggelassen')
-    zehner = [s['jahr'] // 10 * 10 for s in songs]
-    print({z: zehner.count(z) for z in sorted(set(zehner))})
-    arten = [s['art'] for s in songs]
-    print({a: arten.count(a) for a in sorted(set(arten))}, 'deutsch:', sum('deutsch' in s for s in songs))
+    print(dict(sorted(Counter(s['jahr'] // 10 * 10 for s in songs).items())))
+    print(dict(Counter(s['art'] for s in songs)), 'deutsch:', sum('deutsch' in s for s in songs))
     print('\n'.join(weg))
 
 

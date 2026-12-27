@@ -1,10 +1,10 @@
 // Hält die App startbereit, auch bei schlechtem Netz. Erst Netz, dann Speicher, damit neue Fassungen sofort ankommen.
 // Musik wird nie gespeichert: Anfragen an YouTube laufen an diesem Skript vorbei.
-const SPEICHER = 'mrsound-2';
+const SPEICHER = 'mrsound-3';
 const DATEIEN = [
   './', 'index.html', 'abspielen.html', 'css/stil.css', 'manifest.webmanifest', 'daten/startliste.json',
   'app/form.svg', 'app/icon.svg', 'app/icon-192.png', 'app/icon-512.png',
-  ...['app', 'abspielen', 'eigene', 'hoeren', 'lage', 'listen', 'player', 'qr', 'spiel', 'teile', 'uebergabe'].map(n => `js/${n}.js`),
+  ...['app', 'abspielen', 'eigene', 'hoeren', 'lage', 'listen', 'player', 'playlist', 'qr', 'spiel', 'teile', 'uebergabe'].map(n => `js/${n}.js`),
 ];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(SPEICHER).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting())));
@@ -17,7 +17,7 @@ self.addEventListener('fetch', e => {
     const speicher = await caches.open(SPEICHER);
     try {
       const antwort = await fetch(e.request);
-      if (antwort.ok) speicher.put(e.request, antwort.clone());
+      if (antwort.ok) speicher.put(e.request.url.split('?')[0], antwort.clone()); // geteilte Links nicht mitspeichern
       return antwort;
     } catch (fehler) {
       const alt = await speicher.match(e.request, { ignoreSearch: true });

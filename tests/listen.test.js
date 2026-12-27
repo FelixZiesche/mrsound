@@ -1,5 +1,5 @@
 import { pruefe, gleich, wirft } from './pruefen.js';
-import { filtere, videoKennung, pruefeListe, ladeListen, speichereListe, loescheListe } from '../js/listen.js';
+import { ARTEN, filtere, videoKennung, pruefeListe, ladeListen, speichereListe, loescheListe } from '../js/listen.js';
 
 const A = 'abcdefghijk', B = 'ABC-_678901';
 const song = (id, jahr = 1999) => ({ id, titel: 'T', interpret: 'I', jahr });
@@ -53,6 +53,13 @@ pruefe('Filter: Jahrzehnt, Musikrichtung und Sprache lassen sich kombinieren', (
   gleich(ids({ arten: ['pop'], sprache: 'international' }), 'c');
 });
 
+pruefe('Filter: Top-Songs zählen je Jahrzehnt und erst nach den anderen Filtern', () => {
+  const songs = [{ ...song('a', 1984), art: 'pop' }, { ...song('b', 1981), art: 'rock' }, { ...song('c', 1995), art: 'pop' }, { ...song('d', 1989), art: 'pop' }];
+  const ids = wahl => filtere(songs, wahl).map(s => s.id).join('');
+  gleich([1, 2, 3].map(top => ids({ top })), ['ac', 'abc', 'abcd']);
+  gleich(ids({ top: 2, arten: ['pop'] }), 'acd');
+});
+
 pruefe('Speichern, ersetzen, löschen; ein fehlerhafter Import ändert nichts', () => {
   localStorage.clear();
   speichereListe({ name: 'Party', songs: [song(A)] });
@@ -68,16 +75,19 @@ pruefe('Speichern, ersetzen, löschen; ein fehlerhafter Import ändert nichts', 
   localStorage.clear();
 });
 
-pruefe('Die Startliste ist gültig und deckt jedes Jahrzehnt ab 1960 ab', async () => {
-  const liste = pruefeListe(await (await fetch('../daten/startliste.json')).json());
-  if (liste.songs.length < 80) throw new Error(`nur ${liste.songs.length} Songs`);
-  const zehner = new Set(liste.songs.map(s => Math.floor(s.jahr / 10) * 10));
-  for (const z of [1960, 1970, 1980, 1990, 2000, 2010, 2020]) if (!zehner.has(z)) throw new Error(`${z}er fehlen`);
-  const je = {};
-  for (const s of liste.songs) {
-    je[s.interpret] = (je[s.interpret] ?? 0) + 1;
-    if (je[s.interpret] > 2) throw new Error(`${s.interpret} kommt zu oft vor`);
-    if (!s.art) throw new Error(`${s.titel} hat keine Musikrichtung`);
+pruefe('Die Startliste ist gültig, groß genug und in keinem Jahrzehnt einseitig', async () => {
+  const { songs } = pruefeListe(await (await fetch('../daten/startliste.json')).json());
+  const zehner = {}, je = {}, doppelt = new Set();
+  for (const s of songs) {
+    const z = Math.floor(s.jahr / 10) * 10, wer = `${z} ${s.interpret.split(/ & |, /)[0]}`, was = `${s.titel} ${s.interpret}`.toLowerCase();
+    zehner[z] = (zehner[z] ?? 0) + 1;
+    je[wer] = (je[wer] ?? 0) + 1;
+    if (je[wer] > 3) throw new Error(`${wer} kommt zu oft vor`);
+    if (!Object.hasOwn(ARTEN, s.art)) throw new Error(`${s.titel} hat keine Musikrichtung`);
+    if (doppelt.has(was)) throw new Error(`${s.titel} steht doppelt drin`);
+    doppelt.add(was);
   }
-  if (filtere(liste.songs, { sprache: 'deutsch' }).length < 20) throw new Error('zu wenige deutsche Songs');
+  for (const z of [1980, 1990, 2000, 2010]) if (filtere(songs, { jahrzehnte: [z], top: 100 }).length < 100) throw new Error(`${z}er: nur ${zehner[z]} Songs`);
+  for (const z of [1960, 1970, 2020]) if (zehner[z] < 60) throw new Error(`${z}er: nur ${zehner[z]} Songs`);
+  if (filtere(songs, { sprache: 'deutsch' }).length < 40) throw new Error('zu wenige deutsche Songs');
 });

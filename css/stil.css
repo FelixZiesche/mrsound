@@ -200,9 +200,8 @@ summary::after { content: ""; width: .6rem; height: .6rem; margin: 0 1.3rem .3re
 
 /* Hören: ruhig und dunkel, das Handy liegt gleich auf dem Display */
 .hoeren { display: grid; align-content: center; min-height: 100dvh; background: var(--tinte); }
-.buehne { width: 100%; }
-.buehne:not(:empty) { aspect-ratio: 16/9; min-height: 200px; max-height: 100dvh; }
-.buehne iframe { display: block; width: 100%; height: 100%; border: 0; }
+#buehne { position: fixed; inset: 0; z-index: 10; display: grid; align-content: center; background: var(--tinte); }
+#buehne iframe { display: block; width: 100%; height: auto; aspect-ratio: 16/9; min-height: 200px; max-height: 100dvh; border: 0; }
 .umdrehen { display: grid; gap: 1.25rem; padding: 1.25rem; font-size: 1.1875rem; }
 .umdrehen h1 { font-size: clamp(3.75rem, 20vw, 8rem); line-height: 1; letter-spacing: -.035em; }
 .umdrehen button { justify-self: start; margin-left: -1.25rem; color: var(--leise); }
@@ -236,6 +235,19 @@ summary::after { content: ""; width: .6rem; height: .6rem; margin: 0 1.3rem .3re
 .eigene .oben { padding: calc(3rem + env(safe-area-inset-top)) .5rem 1.5rem; }
 .eigene form { display: grid; gap: 1rem; }
 .eigene label { display: grid; gap: .4rem; }
+details.kachel { display: block; }
+.eigene h2, .eigene summary { font-size: 1.375rem; font-weight: 400; line-height: 1.2; }
+.klein { color: var(--leise); font-size: .9375rem; }
+.songzeilen { display: grid; gap: .5rem; }
+[open] > .klein, [open] > .songzeilen { margin-top: .75rem; }
+.songzeile { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem 2.75rem; gap: .35rem; padding-block: .5rem; border-top: 1px solid #ffffff1c; }
+.songzeile input:not([type=file]) { min-height: 2.75rem; padding-inline: 1rem; }
+.songzeile [name=titel] { grid-column: 1 / 3; font-weight: 500; }
+.songzeile [name=interpret] { grid-row: 2; }
+.songzeile [name=jahr] { grid-area: 2 / 2; padding: 0; text-align: center; font-variant-numeric: tabular-nums; }
+.songzeile [name=jahr]:placeholder-shown { box-shadow: inset 0 0 0 2px var(--nadel); }
+.songzeile button { grid-area: 1 / 3 / 3; padding: 0; font-size: 1.5rem; }
+.songzeile.fehlt { order: -1; }
 .listen { gap: 0; padding-block: .5rem; }
 .listen li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding-block: .7rem; }
 .listen span { flex: 1 1 8rem; color: var(--leise); }

@@ -2,6 +2,7 @@
 import { MAX_TEAMS, MAX_ZIEL, MIN, TEAMFARBEN, begrenze, neuesSpiel, setze, erhebeEinspruch, loeseAuf, naechsteRunde, ueberspringe } from './spiel.js';
 import { ARTEN, JAHRZEHNTE, filtere, ladeListen, pruefeListe } from './listen.js';
 import { hoere, MELDUNG } from './hoeren.js';
+import { bereiteVor } from './player.js';
 import { qrMatrix } from './qr.js';
 import { naechsteSongs, verpacke } from './uebergabe.js';
 import { zeigeEigene } from './eigene.js';
@@ -10,13 +11,15 @@ import { bart, esc, faerbeLeiste, farbName, lies, meldeAppAn, merke, teamName } 
 const app = document.getElementById('app');
 const WENIGE = 6;     // bis zu so vielen Teams: Namensfelder offen, Beamer zeigt auch die Jahre der anderen
 const ZEILE_BIS = 10; // so viele Karten passen am Beamer in eine Zeile der Skala
-const TOPHITS = 'Top-Hits';
+const TOPHITS = 'Top-Hits', MIN_TOP = 10, MAX_TOP = 100;
 let topHits = [];
-let wahl = { variante: 'tisch', teams: 2, ziel: 10, quelle: TOPHITS, jahrzehnte: [], arten: [], sprache: 'alle', namen: {}, ...lies('mrsound-wahl', {}) };
+let wahl = { variante: 'tisch', teams: 2, ziel: 10, top: 50, quelle: TOPHITS, jahrzehnte: [], arten: [], sprache: 'alle', namen: {}, ...lies('mrsound-wahl', {}) };
 wahl.teams = begrenze(wahl.teams, MIN, MAX_TEAMS, 2);
 wahl.ziel = begrenze(wahl.ziel, MIN, MAX_ZIEL, 10);
+wahl.top = begrenze(wahl.top, MIN_TOP, MAX_TOP, 50);
 let stand = lies('mrsound-spiel'); // {variante, namen, spiel, gehoert, qr, qrBis}
 let imSpiel = false, auswahl = null, einspruchTeam = null, hinweis = '';
+let hoert = false, gesperrte = 0; // läuft gerade das Hören? Wie viele Videos in Folge waren gesperrt?
 
 const sichere = () => merke('mrsound-spiel', stand);
 const name = farbe => teamName(farbe, stand.namen);
@@ -32,10 +35,10 @@ const knopfwahl = (name, wert, text, an, art = 'radio') =>
   `<label class="wahl"><input type="${art}" name="${name}" value="${esc(wert)}" ${an ? 'checked' : ''}><span>${text}</span></label>`;
 
 // Zähler: Minus, Zahl zum Eintippen, Plus
-const zaehler = (feld, text, max) => `<div class="zeile"><label for="${feld}">${text}</label><div class="zaehler">
-  <button type="button" data-tu="zaehle" data-feld="${feld}" data-schritt="-1" aria-label="${text}: eins weniger">−</button>
-  <input id="${feld}" name="${feld}" type="number" inputmode="numeric" min="${MIN}" max="${max}" value="${wahl[feld]}" autocomplete="off">
-  <button type="button" data-tu="zaehle" data-feld="${feld}" data-schritt="1" aria-label="${text}: eins mehr">+</button></div></div>`;
+const zaehler = (feld, text, max, { min = MIN, schritt = 1 } = {}) => `<div class="zeile"><label for="${feld}">${text}</label><div class="zaehler">
+  <button type="button" data-tu="zaehle" data-feld="${feld}" data-schritt="${-schritt}" aria-label="${text}: weniger">−</button>
+  <input id="${feld}" name="${feld}" type="number" inputmode="numeric" min="${min}" max="${max}" value="${wahl[feld]}" autocomplete="off">
+  <button type="button" data-tu="zaehle" data-feld="${feld}" data-schritt="${schritt}" aria-label="${text}: mehr">+</button></div></div>`;
 
 const BILD = {
   tisch: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
@@ -65,13 +68,14 @@ function startSeite() {
       ${listen.length ? `<fieldset><legend>Songliste</legend><div class="reihe">
         ${[TOPHITS, ...listen.map(l => l.name)].map(n => knopfwahl('quelle', n, esc(n), wahl.quelle === n)).join('')}</div></fieldset>` : ''}
       ${eigene ? '' : `
+      ${zaehler('top', 'Top-Songs je Jahrzehnt', MAX_TOP, { min: MIN_TOP, schritt: 10 })}
       <fieldset><legend>Jahrzehnte <small>ohne Auswahl alle</small></legend><div class="reihe skalenwahl">
         ${JAHRZEHNTE.map(j => knopfwahl('jahrzehnte', j, `${String(j).slice(2)}er`, wahl.jahrzehnte.includes(j), 'checkbox')).join('')}</div></fieldset>
       <fieldset><legend>Musikrichtung <small>ohne Auswahl alle</small></legend><div class="reihe">
         ${Object.entries(ARTEN).map(([k, t]) => knopfwahl('arten', k, esc(t), wahl.arten.includes(k), 'checkbox')).join('')}</div></fieldset>
       <fieldset><legend>Sprache</legend><div class="reihe">
         ${[['alle', 'Alle'], ['deutsch', 'Deutsch'], ['international', 'International']].map(([k, t]) => knopfwahl('sprache', k, t, wahl.sprache === k)).join('')}</div></fieldset>`}
-      <button type="button" data-tu="eigene">Eigene Songlisten</button></div>
+      <button type="button" data-tu="eigene">Eigene Playlist nutzen</button></div>
       <div class="tasten"><p class="treffer" role="status"></p><button class="haupt" type="submit">Spiel starten</button></div>
     </form>`;
 }
@@ -101,6 +105,7 @@ function liesWahl(form) {
   if ((vorher <= WENIGE) !== (teams <= WENIGE)) form.querySelector('details').open = teams <= WENIGE;
   form.querySelectorAll('.namen input').forEach((feld, i) => { feld.hidden = i >= wahl.teams; });
   if (form.elements.sprache) {
+    wahl.top = form.elements.top.value = begrenze(d.get('top'), MIN_TOP, MAX_TOP, wahl.top);
     Object.assign(wahl, { jahrzehnte: d.getAll('jahrzehnte').map(Number), arten: d.getAll('arten'), sprache: d.get('sprache') });
   }
   merke('mrsound-wahl', wahl);
@@ -235,6 +240,18 @@ function endSeite(z) {
 
 /* ---------- Ablauf ---------- */
 
+function eigeneListen(geteilt) {
+  imSpiel = false;
+  delete document.body.dataset.team;
+  document.body.className = '';
+  faerbeLeiste();
+  zeigeEigene(app, name => {
+    if (name) { wahl.quelle = name; merke('mrsound-wahl', wahl); }
+    zeichne();
+    scrollTo(0, 0);
+  }, { bekannt: topHits, geteilt });
+}
+
 function zeichne() {
   if (!imSpiel || !stand) {
     delete document.body.dataset.team;
@@ -249,6 +266,20 @@ function zeichne() {
   document.body.dataset.team = z.teams[z.phase === 'ende' ? z.sieger[0] : z.amZug].farbe;
   faerbeLeiste();
   app.innerHTML = z.phase === 'ende' ? endSeite(z) : stand.qr ? qrSeite(z) : rundenSeite(z);
+  if (z.phase === 'hoeren' && stand.variante === 'tisch') bereiteSongVor(z.song.id);
+}
+
+// Lädt den Song schon vor dem Umdrehen. Lehnt YouTube ihn dabei ab, kommt ohne Zutun der nächste dran.
+function bereiteSongVor(videoId) {
+  bereiteVor(videoId, { gesperrt() {
+    if (!imSpiel || hoert || stand?.gehoert || stand?.problem === 'gesperrt' || stand?.spiel.song.id !== videoId) return;
+    if (++gesperrte > 5) { // dann liegt es eher an YouTube als an den Songs
+      stand.problem = 'gesperrt';
+      hinweis = MELDUNG.gesperrt;
+      return zeichne();
+    }
+    neuerSong(ueberspringe(stand.spiel));
+  } });
 }
 
 function zugFertig() {
@@ -267,7 +298,7 @@ function neuerSong(spiel) {
 
 const TUN = {
   fortsetzen() { imSpiel = true; zeichne(); },
-  eigene() { zeigeEigene(app, zeichne); },
+  eigene() { eigeneListen(); },
   menue() { imSpiel = false; zeichne(); scrollTo(0, 0); },
   qr() { stand.qr = true; zugFertig(); },
   'qr-zu'() { stand.qr = false; stand.qrBis = naechsteSongs(stand.spiel).bis; zugFertig(); },
@@ -278,8 +309,10 @@ const TUN = {
   },
   hoeren() {
     const { song, nummer } = stand.spiel;
+    hoert = true;
     hoere(app, { videoId: song.id, nummer, fertig(was) {
-      if (was === 'gehoert') stand.gehoert = true;
+      hoert = false;
+      if (was === 'gehoert') { stand.gehoert = true; gesperrte = 0; }
       stand.problem = was;
       zugFertig();
       if (MELDUNG[was]) { hinweis = MELDUNG[was]; zeichne(); }
@@ -336,7 +369,9 @@ try {
   if (!antwort.ok) throw new Error();
   topHits = pruefeListe(await antwort.json()).songs;
   imSpiel = Boolean(stand);
-  zeichne();
+  // Aus dem Teilen-Menü des Handys kommt eine Playlist als Teil der Adresse, siehe share_target im Manifest.
+  const geteilt = [...new URLSearchParams(location.search).values()].join(' ').trim();
+  if (geteilt) { history.replaceState(null, '', location.pathname); eigeneListen(geteilt); } else zeichne();
 } catch {
   app.innerHTML = '<p class="hinweis" role="alert">Die Songliste ließ sich nicht laden. Prüft die Internetverbindung und ladet die Seite neu.</p>';
 }

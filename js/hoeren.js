@@ -1,4 +1,4 @@
-// Ein Song wird gehört, ohne dass jemand den Titel sieht: Der Player existiert nur, solange das Display nach unten zeigt.
+// Ein Song wird gehört, ohne dass jemand den Titel sieht: Der Player ist nur sichtbar, solange das Display nach unten zeigt.
 import { beobachteLage } from './lage.js';
 import { spieleAb } from './player.js';
 import { bereiteTonVor, faerbeLeiste, ton } from './teile.js';
@@ -38,7 +38,7 @@ export async function hoere(wurzel, { videoId, nummer, fertig }) {
     if (zu || player) return;
     wurzel.querySelector('.umdrehen').hidden = true;
     ergebnis = 'zufrueh';
-    player = spieleAb(wurzel.querySelector('.buehne'), videoId, {
+    player = spieleAb(videoId, {
       bereit: () => { bereit = true; }, // ab hier kann Werbung laufen, YouTube meldet sie nicht eigens
       laeuft: () => { ergebnis = 'gehoert'; },
       gesperrt: () => problem('gesperrt'),
@@ -51,7 +51,6 @@ export async function hoere(wurzel, { videoId, nummer, fertig }) {
 
   wurzel.innerHTML = `
     <section class="hoeren">
-      <div class="buehne"></div>
       <div class="umdrehen">
         <p class="nummer">Song ${nummer}</p>
         <h1>Handy umdrehen</h1>
