@@ -1,6 +1,6 @@
 import { pruefe, gleich, wirft } from './pruefen.js';
 import { qrMatrix } from '../js/qr.js';
-import { verpacke, entpacke, MAX_KLASSE } from '../js/uebergabe.js';
+import { verpacke, entpacke, naechsteSongs, MAX_KLASSE } from '../js/uebergabe.js';
 
 const zeile = (m, y, von, bis) => m[y].slice(von, bis).map(Number).join('');
 
@@ -32,4 +32,18 @@ pruefe('Übergabe: Hin- und Rückweg, auch mit voller Songzahl', () => {
 
 pruefe('Übergabe: Unvollständiges und Fremdes wird abgelehnt', () => {
   for (const text of ['', '#', '#1.1.', '#1.1.zukurz', '#2.1.abcdefghijk', '#1.0.abcdefghijk', '#1.1.abcdefghijkl']) gleich(entpacke(text), null);
+});
+
+pruefe('Übergabe: Ein langer Stapel verteilt sich auf mehrere Codes, ohne Lücke und ohne Doppeltes', () => {
+  const songs = Array.from({ length: 150 }, (_, i) => ({ id: `ab-_EFGH${String(i).padStart(3, '0')}` }));
+  const lage = n => ({ nummer: n, song: songs[n - 1], stapel: songs.slice(n) }); // Stand bei Song n
+  const gelesen = [];
+  for (let n = 1; n <= songs.length;) {
+    const { kennungen } = naechsteSongs(lage(n));
+    gleich(kennungen.length <= MAX_KLASSE, true);
+    gelesen.push(...kennungen);
+    n = naechsteSongs(lage(n)).bis + 1;
+  }
+  gleich(gelesen, songs.map(s => s.id));
+  gleich([1, 61, 121].map(n => naechsteSongs(lage(n)).bis), [60, 120, 150]);
 });

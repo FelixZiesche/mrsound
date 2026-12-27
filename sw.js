@@ -1,9 +1,9 @@
 // Hält die App startbereit, auch bei schlechtem Netz. Erst Netz, dann Speicher, damit neue Fassungen sofort ankommen.
 // Musik wird nie gespeichert: Anfragen an YouTube laufen an diesem Skript vorbei.
-const SPEICHER = 'mrsound-1';
+const SPEICHER = 'mrsound-2';
 const DATEIEN = [
   './', 'index.html', 'abspielen.html', 'css/stil.css', 'manifest.webmanifest', 'daten/startliste.json',
-  'app/icon.svg', 'app/icon-192.png', 'app/icon-512.png',
+  'app/form.svg', 'app/icon.svg', 'app/icon-192.png', 'app/icon-512.png',
   ...['app', 'abspielen', 'eigene', 'hoeren', 'lage', 'listen', 'player', 'qr', 'spiel', 'teile', 'uebergabe'].map(n => `js/${n}.js`),
 ];
 

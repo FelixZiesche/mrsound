@@ -51,11 +51,12 @@ Für die Klasse:
 
 ## Spielregeln
 
-- 2 bis 6 Teams. Jedes beginnt mit einer offenen Karte und 2 Chips.
+- 2 bis 30 Teams. Jedes beginnt mit einer offenen Karte und 2 Chips.
 - Das Team am Zug hört den Song und wählt eine Lücke in seiner Zeitleiste. Gleiche Jahre gelten links und rechts als richtig.
 - Einspruch: Vor der Auflösung kann genau ein anderes Team einen Chip setzen und eine andere Lücke wählen. Der Chip ist in jedem Fall weg.
 - Auflösung: Jahr, Titel, Interpret. Liegt das Team am Zug richtig, behält es die Karte. Liegt nur der Einspruch richtig, geht die Karte an das andere Team. Sonst wird sie abgelegt.
-- Wer zuerst 10 Karten hat, gewinnt. Das Ziel ist beim Start einstellbar.
+- Wer zuerst 10 Karten hat, gewinnt. Das Ziel ist beim Start frei einstellbar, von 2 bis 99.
+- Ein QR-Code fasst 60 Songs, mehr wäre für die Kamera zu fein. Sind sie gespielt, zeigt der Beamer von selbst den nächsten Code.
 
 ## Ablauf am Tisch
 
@@ -85,3 +86,12 @@ Für die Klasse:
 ## Offenes Risiko
 
 Ob der Song nach dem Umdrehen auf iPhones ohne weiteres Antippen startet, zeigt erst der Test am echten Gerät.
+
+## Gestaltung (Stand 26.12.2026)
+
+Glas-Stil: Eine weiche Farbform läuft ins Dunkle, darüber liegen Kacheln aus Milchglas mit 28 px Radius, dazu runde Knöpfe, Pillen und sehr große, dünne Schrift wie bei der Uhr auf dem Startbildschirm. Startseite und Icon laufen von Apricot nach Petrol, im Spiel trägt die Form die Farbe des Teams am Zug.
+
+- Weiß heißt überall: gewählt oder der nächste Schritt. Rot gehört nur der Nadel und den Warnungen.
+- Dunkle Schrift steht immer auf dem hellen Teil der Form. Die Form hängt deshalb am Kopfbereich (`.oben`) und nicht am Bildschirm.
+- Milchglas liegt nie in Milchglas. Flächen in einer Kachel sind nur heller getönt.
+- Eigen bleibt die Zeitleiste als Senderskala mit Nadel.

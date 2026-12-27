@@ -9,27 +9,25 @@ export function zeigeEigene(app, zurueck) {
 
   const uebersicht = () => {
     const listen = ladeListen();
-    return `<h1>Eigene Songlisten</h1>
-      ${listen.length ? `<ul class="listen">${listen.map((l, i) => `<li><b>${esc(l.name)}</b><span>${l.songs.length} Songs</span>
+    return `<ul class="kachel listen">${listen.map((l, i) => `<li><b>${esc(l.name)}</b><span>${l.songs.length} Songs</span>
         <button type="button" data-auf="${i}">Bearbeiten</button><button type="button" data-sichern="${i}">Als Datei sichern</button>
-        <button type="button" class="leise" data-weg="${i}">Löschen</button></li>`).join('')}</ul>`
-        : '<p>Noch keine Liste. Legt eine an oder lest eine Datei ein.</p>'}
-      <form data-form="neu"><label>Name der neuen Liste <input name="name" required maxlength="40"></label><button>Liste anlegen</button></form>
-      <label class="datei">Liste aus Datei einlesen <input type="file" accept="application/json,.json"></label>`;
+        <button type="button" class="leise" data-weg="${i}">Löschen</button></li>`).join('') || '<li>Noch keine Liste. Legt eine an oder lest eine Datei ein.</li>'}</ul>
+      <form class="kachel" data-form="neu"><label>Name der neuen Liste <input name="name" required maxlength="40"></label><button>Liste anlegen</button></form>
+      <label class="kachel datei">Liste aus Datei einlesen <input type="file" accept="application/json,.json"></label>`;
   };
 
-  const bearbeiten = () => `<h1>${esc(offen.name)}</h1>
-    <form data-form="song">
+  const bearbeiten = () => `<form class="kachel" data-form="song">
       <label>Link von YouTube oder YouTube Music <input name="id" required inputmode="url" autocomplete="off"></label>
       <label>Titel <input name="titel" required autocomplete="off"></label>
       <label>Interpret <input name="interpret" required autocomplete="off"></label>
       <label>Jahr der ersten Veröffentlichung <input name="jahr" required inputmode="numeric" pattern="[0-9]{4}" autocomplete="off"></label>
       <button class="haupt">Song hinzufügen</button></form>
-    <ul class="listen">${offen.songs.map((s, i) => `<li><b>${s.jahr}</b><span>${esc(s.titel)}, ${esc(s.interpret)}</span>
-      <button type="button" class="leise" data-song-weg="${i}">Entfernen</button></li>`).join('')}</ul>`;
+    ${offen.songs.length ? `<ul class="kachel listen">${offen.songs.map((s, i) => `<li><b>${s.jahr}</b><span>${esc(s.titel)}, ${esc(s.interpret)}</span>
+      <button type="button" class="leise" data-song-weg="${i}">Entfernen</button></li>`).join('')}</ul>` : ''}`;
 
   function zeichne() {
-    app.innerHTML = `<section class="eigene">${meldung ? `<p class="hinweis" role="alert">${esc(meldung)}</p>` : ''}
+    app.innerHTML = `<section class="eigene"><div class="oben"><h1>${offen ? esc(offen.name) : 'Eigene Songlisten'}</h1></div>
+      ${meldung ? `<p class="hinweis" role="alert">${esc(meldung)}</p>` : ''}
       ${offen ? bearbeiten() : uebersicht()}
       <button type="button" class="leise" data-zurueck>${offen ? 'Zu allen Listen' : 'Zurück zum Start'}</button></section>`;
     const flaeche = app.firstElementChild;

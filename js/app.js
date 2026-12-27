@@ -1,17 +1,21 @@
 // Spielfeld: Start, Runden, Auflösung, Ende. Läuft am Tisch auf dem Handy und in der Klasse am Beamer.
-import { FARBEN, neuesSpiel, setze, erhebeEinspruch, loeseAuf, naechsteRunde, ueberspringe, mische } from './spiel.js';
+import { MAX_TEAMS, MAX_ZIEL, MIN, TEAMFARBEN, begrenze, neuesSpiel, setze, erhebeEinspruch, loeseAuf, naechsteRunde, ueberspringe } from './spiel.js';
 import { ARTEN, JAHRZEHNTE, filtere, ladeListen, pruefeListe } from './listen.js';
 import { hoere, MELDUNG } from './hoeren.js';
 import { qrMatrix } from './qr.js';
-import { MAX_KLASSE, verpacke } from './uebergabe.js';
+import { naechsteSongs, verpacke } from './uebergabe.js';
 import { zeigeEigene } from './eigene.js';
-import { TEAM, bart, esc, lies, meldeAppAn, merke, teamName } from './teile.js';
+import { bart, esc, faerbeLeiste, farbName, lies, meldeAppAn, merke, teamName } from './teile.js';
 
 const app = document.getElementById('app');
+const WENIGE = 6;     // bis zu so vielen Teams: Namensfelder offen, Beamer zeigt auch die Jahre der anderen
+const ZEILE_BIS = 10; // so viele Karten passen am Beamer in eine Zeile der Skala
 const TOPHITS = 'Top-Hits';
 let topHits = [];
 let wahl = { variante: 'tisch', teams: 2, ziel: 10, quelle: TOPHITS, jahrzehnte: [], arten: [], sprache: 'alle', namen: {}, ...lies('mrsound-wahl', {}) };
-let stand = lies('mrsound-spiel'); // {variante, namen, spiel, gehoert, qr}
+wahl.teams = begrenze(wahl.teams, MIN, MAX_TEAMS, 2);
+wahl.ziel = begrenze(wahl.ziel, MIN, MAX_ZIEL, 10);
+let stand = lies('mrsound-spiel'); // {variante, namen, spiel, gehoert, qr, qrBis}
 let imSpiel = false, auswahl = null, einspruchTeam = null, hinweis = '';
 
 const sichere = () => merke('mrsound-spiel', stand);
@@ -27,26 +31,37 @@ function passendeSongs() {
 const knopfwahl = (name, wert, text, an, art = 'radio') =>
   `<label class="wahl"><input type="${art}" name="${name}" value="${esc(wert)}" ${an ? 'checked' : ''}><span>${text}</span></label>`;
 
+// Zähler: Minus, Zahl zum Eintippen, Plus
+const zaehler = (feld, text, max) => `<div class="zeile"><label for="${feld}">${text}</label><div class="zaehler">
+  <button type="button" data-tu="zaehle" data-feld="${feld}" data-schritt="-1" aria-label="${text}: eins weniger">−</button>
+  <input id="${feld}" name="${feld}" type="number" inputmode="numeric" min="${MIN}" max="${max}" value="${wahl[feld]}" autocomplete="off">
+  <button type="button" data-tu="zaehle" data-feld="${feld}" data-schritt="1" aria-label="${text}: eins mehr">+</button></div></div>`;
+
+const BILD = {
+  tisch: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
+  klasse: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M12 16v4M8 20.5h8"/></svg>',
+};
+
 function startSeite() {
   const listen = ladeListen();
   if (wahl.quelle !== TOPHITS && !listen.some(l => l.name === wahl.quelle)) wahl.quelle = TOPHITS;
   const eigene = wahl.quelle !== TOPHITS;
   return `
-    <header class="kopf"><div>${bart()}<h1>Mr.Sound</h1><p>Hört den Song und stellt das Jahr ein.</p></div></header>
+    <header class="oben kopf"><div>${bart()}<h1>Mr.Sound</h1><p>Hört den Song und stellt das Jahr ein.</p></div></header>
     <form class="start">
-      ${stand ? `<div class="offen"><p>Ihr habt noch ein offenes Spiel bei Song ${stand.spiel.nummer}.</p>
+      ${stand ? `<div class="kachel offen"><p>Ihr habt noch ein offenes Spiel bei Song ${stand.spiel.nummer}.</p>
         <button type="button" data-tu="fortsetzen">Weiterspielen</button></div>` : ''}
-      <fieldset><legend>Wo spielt ihr?</legend><div class="reihe gross">
-        ${knopfwahl('variante', 'tisch', '<b>Am Tisch</b> Ein Handy für alle', wahl.variante === 'tisch')}
-        ${knopfwahl('variante', 'klasse', '<b>Am Beamer</b> Rechner zeigt das Spiel, ein Handy die Musik', wahl.variante === 'klasse')}
+      <fieldset class="varianten"><legend class="unsichtbar">Wo spielt ihr?</legend><div class="gross">
+        ${knopfwahl('variante', 'tisch', `${BILD.tisch}<b>Am Tisch</b> Ein Handy für alle`, wahl.variante === 'tisch')}
+        ${knopfwahl('variante', 'klasse', `${BILD.klasse}<b>Am Beamer</b> Rechner zeigt das Spiel, ein Handy die Musik`, wahl.variante === 'klasse')}
       </div></fieldset>
-      <fieldset><legend>Wie viele Teams?</legend><div class="reihe">
-        ${[2, 3, 4, 5, 6].map(n => knopfwahl('teams', n, n, wahl.teams === n)).join('')}</div></fieldset>
-      <fieldset><legend>Teamnamen <small>leer gilt die Farbe</small></legend><div class="namen">
-        ${FARBEN.map((f, i) => `<input type="text" name="namen" data-team="${f}" value="${esc(wahl.namen[f])}" placeholder="${TEAM[f]}" aria-label="Name für ${TEAM[f]}"
-          maxlength="20" autocomplete="off" enterkeyhint="next" ${i < wahl.teams ? '' : 'hidden'}>`).join('')}</div></fieldset>
-      <fieldset><legend>Karten zum Sieg</legend><div class="reihe">
-        ${[5, 7, 10].map(n => knopfwahl('ziel', n, n, wahl.ziel === n)).join('')}</div></fieldset>
+      <div class="kachel">
+      ${zaehler('teams', 'Teams', MAX_TEAMS)}
+      ${zaehler('ziel', 'Karten zum Sieg', MAX_ZIEL)}
+      <details ${wahl.teams <= WENIGE ? 'open' : ''}><summary>Teamnamen <small>leer gilt die Farbe</small></summary><div class="namen">
+        ${TEAMFARBEN.map((f, i) => `<input type="text" name="namen" data-team="${f}" value="${esc(wahl.namen[f])}" placeholder="${farbName(f)}" aria-label="Name für ${farbName(f)}"
+          maxlength="20" autocomplete="off" enterkeyhint="next" ${i < wahl.teams ? '' : 'hidden'}>`).join('')}</div></details>
+      </div><div class="kachel">
       ${listen.length ? `<fieldset><legend>Songliste</legend><div class="reihe">
         ${[TOPHITS, ...listen.map(l => l.name)].map(n => knopfwahl('quelle', n, esc(n), wahl.quelle === n)).join('')}</div></fieldset>` : ''}
       ${eigene ? '' : `
@@ -56,25 +71,34 @@ function startSeite() {
         ${Object.entries(ARTEN).map(([k, t]) => knopfwahl('arten', k, esc(t), wahl.arten.includes(k), 'checkbox')).join('')}</div></fieldset>
       <fieldset><legend>Sprache</legend><div class="reihe">
         ${[['alle', 'Alle'], ['deutsch', 'Deutsch'], ['international', 'International']].map(([k, t]) => knopfwahl('sprache', k, t, wahl.sprache === k)).join('')}</div></fieldset>`}
-      <p class="treffer" role="status"></p>
-      <button class="haupt" type="submit">Spiel starten</button>
-      <button class="leise" type="button" data-tu="eigene">Eigene Songlisten</button>
+      <button type="button" data-tu="eigene">Eigene Songlisten</button></div>
+      <div class="tasten"><p class="treffer" role="status"></p><button class="haupt" type="submit">Spiel starten</button></div>
     </form>`;
 }
 
 function zeigeTreffer() {
   const n = passendeSongs().length, knapp = wahl.teams * wahl.ziel;
   app.querySelector('.treffer').textContent = n <= wahl.teams
-    ? `${n} Songs passen. Das reicht nicht, wählt mehr Kategorien.`
+    ? `${n} Songs passen. Das reicht nicht für ${wahl.teams} Teams.`
     : n < knapp ? `${n} Songs passen. Wenn sie ausgehen, gewinnen die meisten Karten.` : `${n} Songs passen.`;
   app.querySelector('.haupt').disabled = n <= wahl.teams;
+  app.querySelectorAll('.zaehler').forEach(z => {
+    const [weniger, feld, mehr] = z.children;
+    weniger.disabled = Number(feld.value) <= Number(feld.min);
+    mehr.disabled = Number(feld.value) >= Number(feld.max);
+  });
 }
 
 function liesWahl(form) {
   const d = new FormData(form);
-  const quelle = d.get('quelle') ?? TOPHITS;
-  wahl = { ...wahl, variante: d.get('variante'), teams: Number(d.get('teams')), ziel: Number(d.get('ziel')), quelle,
-    namen: Object.fromEntries(d.getAll('namen').map((n, i) => [FARBEN[i], n])) };
+  const quelle = d.get('quelle') ?? TOPHITS, vorher = wahl.teams;
+  const teams = begrenze(d.get('teams'), MIN, MAX_TEAMS, wahl.teams), ziel = begrenze(d.get('ziel'), MIN, MAX_ZIEL, wahl.ziel);
+  form.elements.teams.value = teams;
+  form.elements.ziel.value = ziel;
+  wahl = { ...wahl, variante: d.get('variante'), teams, ziel, quelle,
+    namen: Object.fromEntries(d.getAll('namen').map((n, i) => [TEAMFARBEN[i], n])) };
+  // Viele Namensfelder klappen von selbst zu, danach entscheidet der Mensch.
+  if ((vorher <= WENIGE) !== (teams <= WENIGE)) form.querySelector('details').open = teams <= WENIGE;
   form.querySelectorAll('.namen input').forEach((feld, i) => { feld.hidden = i >= wahl.teams; });
   if (form.elements.sprache) {
     Object.assign(wahl, { jahrzehnte: d.getAll('jahrzehnte').map(Number), arten: d.getAll('arten'), sprache: d.get('sprache') });
@@ -83,9 +107,7 @@ function liesWahl(form) {
 }
 
 function starteSpiel() {
-  let songs = passendeSongs();
-  if (wahl.variante === 'klasse') songs = mische(songs).slice(0, wahl.teams + MAX_KLASSE);
-  stand = { variante: wahl.variante, namen: wahl.namen, spiel: neuesSpiel({ teams: wahl.teams, ziel: wahl.ziel, songs }), gehoert: false, qr: wahl.variante === 'klasse' };
+  stand = { variante: wahl.variante, namen: wahl.namen, spiel: neuesSpiel({ teams: wahl.teams, ziel: wahl.ziel, songs: passendeSongs() }), gehoert: false, qr: wahl.variante === 'klasse' };
   imSpiel = true;
   zugFertig();
 }
@@ -103,8 +125,12 @@ const karte = (k, neu) => `<div class="karte ${neu ? 'neu' : ''}"><strong>${k.ja
 
 // nadel: gewählte Lücke. waehlbar: Lücken sind Knöpfe. tipps: schon vergebene Lücken mit der Teamfarbe.
 function skala(team, { waehlbar = false, nadel = null, tipps = {}, neu = null } = {}) {
-  const teile = [];
-  for (let i = 0; i <= team.karten.length; i++) {
+  // Am Beamer liegt die Skala quer. Viele Karten verteilen sich dort auf gleich volle Zeilen.
+  const n = team.karten.length, klasse = stand.variante === 'klasse';
+  const zeilen = klasse ? Math.ceil(n / ZEILE_BIS) : 1, jeZeile = Math.ceil(n / zeilen), baender = [];
+  let teile;
+  for (let i = 0; i <= n; i++) {
+    if (i % jeZeile === 0 && i < n) baender.push(teile = []);
     const ort = stelle(team.karten, i);
     if (tipps[i]) {
       teile.push(`<div class="luecke fest" data-team="${tipps[i]}"><span>${name(tipps[i])}</span></div>`);
@@ -113,31 +139,39 @@ function skala(team, { waehlbar = false, nadel = null, tipps = {}, neu = null } 
     }
     if (team.karten[i]) teile.push(karte(team.karten[i], neu === team.karten[i].id));
   }
-  return `<div class="skala">${teile.join('')}</div>`;
+  if (!klasse) return `<div class="skala">${teile.join('')}</div>`;
+  return `<div class="skala ${zeilen > 1 ? 'viele' : ''}" style="--n:${zeilen > 1 ? Math.max(8, jeZeile) : n}">${baender.map(b => `<div class="band">${b.join('')}</div>`).join('')}</div>`;
 }
 
 const chips = n => `<span class="chips" aria-label="${n} Chips">${'<i></i>'.repeat(n)}</span>`;
 
 function uebersicht(z, mitKarten) {
   const andere = z.teams.map((t, i) => ({ t, i })).filter(({ i }) => i !== z.amZug);
-  return `<ul class="uebersicht">${andere.map(({ t }) => `<li data-team="${t.farbe}"><b>${name(t.farbe)}</b>
-    <span>${t.karten.length} von ${z.ziel}</span>${chips(t.chips)}
-    ${mitKarten ? `<span class="jahre">${t.karten.map(k => k.jahr).join('  ')}</span>` : ''}</li>`).join('')}</ul>`;
+  return `<ul class="uebersicht ${z.teams.length > WENIGE ? 'viele' : ''}">${andere.map(({ t }) => {
+    const wieviele = `${t.karten.length} von ${z.ziel}`;
+    return `<li data-team="${t.farbe}"><b>${name(t.farbe)}</b>${mitKarten ? '' : `<span>${wieviele}</span>`}${chips(t.chips)}
+    ${mitKarten ? `<span class="jahre"><small>${wieviele}</small>  ${t.karten.map(k => k.jahr).join('  ')}</span>` : ''}</li>`;
+  }).join('')}</ul>`;
 }
 
 function qrSeite(z) {
-  const adresse = `${new URL('abspielen.html', location.href).href}#${verpacke(z.nummer, [z.song, ...z.stapel].map(s => s.id))}`;
+  const adresse = `${new URL('abspielen.html', location.href).href}#${verpacke(z.nummer, naechsteSongs(z).kennungen)}`;
   const m = qrMatrix(adresse), n = m.length + 8;
   const pfad = m.flatMap((r, y) => r.map((an, x) => (an ? `M${x + 4} ${y + 4}h1v1h-1z` : ''))).join('');
   const lokal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   return `<section class="koppeln">
     <svg class="qr" viewBox="0 0 ${n} ${n}" role="img" aria-label="QR-Code für das Musikhandy" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n}v${n}H0z"/><path d="${pfad}"/></svg>
-    <div><h1>Musikhandy verbinden</h1>
-      <ol><li>Verbindet ein Handy mit der Box.</li><li>Scannt den Code mit der Kamera.</li><li>Das Handy zeigt jetzt groß „Song ${z.nummer}“.</li></ol>
+    <div class="kachel"><h1>${z.nummer > stand.qrBis ? 'Nächste Songs laden' : 'Musikhandy verbinden'}</h1>
+      <ol>${z.nummer > stand.qrBis ? '<li>Nehmt wieder das Musikhandy.</li>' : '<li>Verbindet ein Handy mit der Box.</li>'}<li>Scannt den Code mit der Kamera.</li><li>Das Handy zeigt jetzt groß „Song ${z.nummer}“.</li></ol>
       ${lokal ? '<p class="hinweis">Diese Seite läuft nur auf diesem Rechner. Ein Handy erreicht sie erst, wenn sie im Netz liegt.</p>' : ''}
       <button class="haupt" type="button" data-tu="qr-zu">Handy ist bereit</button></div>
   </section>`;
 }
+
+// Teams, die jetzt Einspruch erheben dürfen
+const freie = z => z.teams.map((t, i) => ({ t, i })).filter(({ t, i }) => i !== z.amZug && t.chips > 0);
+const einspruchKnoepfe = (frei, davor = '') => frei.map(({ t, i }) =>
+  `<button type="button" class="teamknopf" data-team="${t.farbe}" data-tu="einspruch" data-nr="${i}">${davor}${name(t.farbe)}</button>`).join('');
 
 function rundenSeite(z) {
   const team = z.teams[z.amZug], klasse = stand.variante === 'klasse';
@@ -155,17 +189,21 @@ function rundenSeite(z) {
     tasten = `<button class="haupt" type="button" data-tu="setzen" ${auswahl === null ? 'disabled' : ''}>Hier einsortieren</button>
       ${klasse ? '' : '<button type="button" data-tu="hoeren">Nochmal hören</button>'}
       <button class="leise" type="button" data-tu="ueberspringen">Song überspringen</button>`;
+  } else if (z.phase === 'einspruch' && einspruchTeam === 'offen') {
+    oben = '<p class="ansage">Welches Team erhebt Einspruch?</p>';
+    mitte = `<div class="kachel auswahl">${einspruchKnoepfe(freie(z))}</div>`;
+    tasten = '<button type="button" data-tu="einspruch-zurueck">Doch kein Einspruch</button>';
   } else if (z.phase === 'einspruch' && einspruchTeam !== null) {
     oben = `<p class="ansage">${name(z.teams[einspruchTeam].farbe)} erhebt Einspruch. Wohin gehört der Song wirklich?</p>`;
     mitte = skala(team, { waehlbar: true, nadel: auswahl, tipps: { [z.luecke]: team.farbe } });
     tasten = `<button class="haupt" type="button" data-tu="einspruch-setzen" ${auswahl === null ? 'disabled' : ''}>Chip setzen</button>
       <button type="button" data-tu="einspruch-zurueck">Doch kein Einspruch</button>`;
   } else if (z.phase === 'einspruch') {
-    const e = z.einspruch, frei = z.teams.map((t, i) => ({ t, i })).filter(({ t, i }) => i !== z.amZug && t.chips > 0);
+    const e = z.einspruch, frei = freie(z);
     oben = `<p class="ansage">sagt: ${stelle(team.karten, z.luecke)}.${e ? ` ${name(z.teams[e.team].farbe)} sagt: ${stelle(team.karten, e.luecke)}.` : ''}</p>`;
     mitte = skala(team, { tipps: { [z.luecke]: team.farbe, ...(e && { [e.luecke]: z.teams[e.team].farbe }) } });
     tasten = `<button class="haupt" type="button" data-tu="aufloesen">Auflösen</button>
-      ${e ? '' : frei.map(({ t, i }) => `<button type="button" class="teamknopf" data-team="${t.farbe}" data-tu="einspruch" data-nr="${i}">Einspruch ${name(t.farbe)}</button>`).join('')}`;
+      ${e || !frei.length ? '' : frei.length > (klasse ? 5 : 3) ? '<button type="button" data-tu="einspruch-wer">Einspruch erheben</button>' : einspruchKnoepfe(frei, 'Einspruch ')}`;
   } else {
     const gewinner = z.ergebnis === 'richtig' ? team : z.ergebnis === 'einspruch' ? z.teams[z.einspruch.team] : null;
     oben = `<div class="loesung"><strong>${z.song.jahr}</strong><p><b>${esc(z.song.titel)}</b><br>${esc(z.song.interpret)}</p></div>
@@ -176,21 +214,22 @@ function rundenSeite(z) {
   }
 
   return `<section class="runde phase-${z.phase}">
-    <header><p class="nummer">Song ${z.nummer}</p>
+    <div class="oben"><header><p class="nummer">Song ${z.nummer}</p>
       ${klasse ? '<button class="leise" type="button" data-tu="qr">QR-Code zeigen</button>' : ''}
       <button class="leise" type="button" data-tu="menue">Pause</button></header>
-    <h1>${name(team.farbe)} <small>${team.karten.length} von ${z.ziel}</small> ${chips(team.chips)}</h1>
-    ${hinweis ? `<p class="hinweis" role="alert">${hinweis}</p>` : ''}${oben}${mitte}
+    <h1>${name(team.farbe)}</h1><p class="stand">${team.karten.length} von ${z.ziel} Karten ${chips(team.chips)}</p>
+    ${hinweis ? `<p class="hinweis" role="alert">${hinweis}</p>` : ''}${oben}</div>
+    ${mitte}
     <div class="tasten">${tasten}</div>
-    ${uebersicht(z, klasse)}
+    ${uebersicht(z, klasse && z.teams.length <= WENIGE)}
   </section>`;
 }
 
 function endSeite(z) {
-  const rang = z.teams.map((t, i) => ({ t, sieg: z.sieger.includes(i) })).sort((a, b) => b.t.karten.length - a.t.karten.length);
-  const namen = z.sieger.map(i => name(z.teams[i].farbe)).join(' und ');
-  return `<section class="ende">${bart()}<h1>${namen} ${z.sieger.length > 1 ? 'gewinnen' : 'gewinnt'}</h1>
-    <ol>${rang.map(({ t }) => `<li data-team="${t.farbe}"><b>${name(t.farbe)}</b><span>${t.karten.length} ${t.karten.length === 1 ? 'Karte' : 'Karten'}</span></li>`).join('')}</ol>
+  const rang = [...z.teams].sort((a, b) => b.karten.length - a.karten.length), n = z.sieger.length;
+  const namen = n > 3 ? `${n} Teams` : new Intl.ListFormat('de').format(z.sieger.map(i => name(z.teams[i].farbe)));
+  return `<section class="ende"><div class="oben">${bart()}<h1>${namen} ${n > 1 ? 'gewinnen' : 'gewinnt'}</h1></div>
+    <ol class="kachel ${z.teams.length > WENIGE ? 'viele' : ''}">${rang.map(t => `<li data-team="${t.farbe}"><b>${name(t.farbe)}</b><span>${t.karten.length} ${t.karten.length === 1 ? 'Karte' : 'Karten'}</span></li>`).join('')}</ol>
     <button class="haupt" type="button" data-tu="nochmal">Neues Spiel</button></section>`;
 }
 
@@ -201,12 +240,14 @@ function zeichne() {
     delete document.body.dataset.team;
     document.body.className = '';
     app.innerHTML = startSeite();
+    faerbeLeiste();
     zeigeTreffer();
     return;
   }
   const z = stand.spiel;
   document.body.className = stand.variante;
   document.body.dataset.team = z.teams[z.phase === 'ende' ? z.sieger[0] : z.amZug].farbe;
+  faerbeLeiste();
   app.innerHTML = z.phase === 'ende' ? endSeite(z) : stand.qr ? qrSeite(z) : rundenSeite(z);
 }
 
@@ -220,6 +261,7 @@ function zugFertig() {
 
 function neuerSong(spiel) {
   Object.assign(stand, { spiel, gehoert: false, problem: null });
+  if (stand.variante === 'klasse' && spiel.nummer > stand.qrBis) stand.qr = true; // das Musikhandy braucht die nächsten Songs
   zugFertig();
 }
 
@@ -228,7 +270,12 @@ const TUN = {
   eigene() { zeigeEigene(app, zeichne); },
   menue() { imSpiel = false; zeichne(); scrollTo(0, 0); },
   qr() { stand.qr = true; zugFertig(); },
-  'qr-zu'() { stand.qr = false; zugFertig(); },
+  'qr-zu'() { stand.qr = false; stand.qrBis = naechsteSongs(stand.spiel).bis; zugFertig(); },
+  zaehle(knopf) {
+    const feld = app.querySelector(`input[name=${knopf.dataset.feld}]`);
+    feld.value = Number(feld.value) + Number(knopf.dataset.schritt);
+    feld.dispatchEvent(new Event('change', { bubbles: true })); // die Grenzen setzt liesWahl
+  },
   hoeren() {
     const { song, nummer } = stand.spiel;
     hoere(app, { videoId: song.id, nummer, fertig(was) {
@@ -249,7 +296,8 @@ const TUN = {
     }
   },
   setzen() { stand.spiel = setze(stand.spiel, auswahl); zugFertig(); },
-  einspruch(knopf) { einspruchTeam = Number(knopf.dataset.nr); auswahl = null; zeichne(); },
+  einspruch(knopf) { einspruchTeam = Number(knopf.dataset.nr); auswahl = null; zeichne(); scrollTo(0, 0); },
+  'einspruch-wer'() { einspruchTeam = 'offen'; auswahl = null; zeichne(); scrollTo(0, 0); },
   'einspruch-zurueck'() { einspruchTeam = auswahl = null; zeichne(); },
   'einspruch-setzen'() { stand.spiel = erhebeEinspruch(stand.spiel, einspruchTeam, auswahl); zugFertig(); },
   aufloesen() { stand.spiel = loeseAuf(stand.spiel); zugFertig(); },
@@ -270,6 +318,7 @@ app.addEventListener('change', e => {
   if (wahl.quelle !== vorher) zeichne(); else zeigeTreffer();
 });
 app.addEventListener('keydown', e => { // Eingabetaste springt ins nächste Namensfeld, statt das Spiel zu starten
+  if (e.key === 'Enter' && e.target.matches('.zaehler input')) { e.preventDefault(); e.target.blur(); }
   if (e.key !== 'Enter' || !e.target.matches('.namen input')) return;
   e.preventDefault();
   const felder = [...app.querySelectorAll('.namen input:not([hidden])')], naechstes = felder[felder.indexOf(e.target) + 1];

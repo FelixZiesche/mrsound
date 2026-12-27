@@ -1,7 +1,7 @@
 // Musikhandy für die Beamer-Variante. Kennt nur die Reihenfolge der Videos, keine Titel und keine Jahre.
 import { hoere, MELDUNG } from './hoeren.js';
 import { entpacke } from './uebergabe.js';
-import { bart, lies, meldeAppAn, merke } from './teile.js';
+import { bart, faerbeLeiste, lies, meldeAppAn, merke } from './teile.js';
 
 const app = document.getElementById('app');
 let plan = null, platz = 0, zustand = 'neu';
@@ -22,19 +22,20 @@ function springe(schritt) {
 }
 
 function zeichne() {
+  faerbeLeiste();
   if (!plan) {
-    app.innerHTML = `<section class="musikhandy">${bart()}<h1>Musikhandy</h1><p>Startet das Spiel am Beamer und scannt dort den QR-Code.</p></section>`;
+    app.innerHTML = `<section class="musikhandy"><div class="oben">${bart()}<h1 class="riesig wort">Musikhandy</h1><p>Startet das Spiel am Beamer und scannt dort den QR-Code.</p></div></section>`;
     return;
   }
   const nummer = plan.nummer + platz;
   if (platz >= plan.kennungen.length) {
-    app.innerHTML = `<section class="musikhandy"><h1>Alle Songs gespielt</h1><p>Für ein neues Spiel scannt den neuen QR-Code am Beamer.</p>
-      <button type="button" data-schritt="-1">Zurück zu Song ${nummer - 1}</button></section>`;
+    app.innerHTML = `<section class="musikhandy"><div class="oben"><h1 class="riesig wort">Nächsten Code scannen</h1><p>Diese Songs sind gespielt. Scannt am Beamer den nächsten QR-Code. Steht dort keiner, tippt am Beamer auf „QR-Code zeigen“.</p></div>
+      <div class="tasten"><button type="button" data-schritt="-1">Zurück zu Song ${nummer - 1}</button></div></section>`;
     return;
   }
   const gehoert = zustand === 'gehoert', gesperrt = zustand === 'gesperrt';
   app.innerHTML = `<section class="musikhandy">
-    <p>Am Beamer steht dieselbe Nummer:</p><h1 class="riesig">Song ${nummer}</h1>
+    <div class="oben"><p>Am Beamer steht dieselbe Nummer:</p><h1 class="riesig">Song ${nummer}</h1></div>
     ${MELDUNG[zustand] ? `<p class="hinweis" role="alert">${gesperrt ? 'Dieses Video ist gesperrt. Tippt hier auf „Weiter“ und am Beamer auf „Song überspringen“.' : MELDUNG[zustand]}</p>` : ''}
     <div class="tasten">
       ${gesperrt ? '' : `<button class="${gehoert ? '' : 'haupt'}" type="button" data-hoeren>${gehoert ? 'Nochmal hören' : 'Song starten'}</button>`}

@@ -1,7 +1,7 @@
 // Ein Song wird gehört, ohne dass jemand den Titel sieht: Der Player existiert nur, solange das Display nach unten zeigt.
 import { beobachteLage } from './lage.js';
 import { spieleAb } from './player.js';
-import { bereiteTonVor, ton } from './teile.js';
+import { bereiteTonVor, faerbeLeiste, ton } from './teile.js';
 
 const OHNE_SENSOR = { vorlauf: 5, spielzeit: 40, geduld: 25, geduldWerbung: 150 }; // Sekunden
 const WERBUNG = 'Vorher kann bis zu eine Minute Werbung laufen.';
@@ -59,6 +59,7 @@ export async function hoere(wurzel, { videoId, nummer, fertig }) {
         <button class="leise" type="button">Abbrechen</button>
       </div>
     </section>`;
+  faerbeLeiste(true);
   wurzel.querySelector('.umdrehen button').onclick = () => schluss('abgebrochen');
 
   lage = await messung;

@@ -1,6 +1,6 @@
 # Mr.Sound
 
-Musik-Zeitleistenspiel für 2 bis 6 Teams. Ein Song läuft, das Team sortiert ihn nach Erscheinungsjahr in seine Zeitleiste ein. Die Musik kommt von YouTube, gebraucht wird also Internet, aber kein Konto.
+Musik-Zeitleistenspiel für 2 bis 30 Teams. Ein Song läuft, das Team sortiert ihn nach Erscheinungsjahr in seine Zeitleiste ein. Die Musik kommt von YouTube, gebraucht wird also Internet, aber kein Konto.
 
 Spielen: https://felixziesche.github.io/mrsound/
 
@@ -10,7 +10,7 @@ Spielen: https://felixziesche.github.io/mrsound/
 
 **Am Beamer:** Der Rechner zeigt das Spielfeld, ein Handy an der Box spielt die Musik. Das Handy scannt am Anfang den QR-Code. Beide zeigen dieselbe Songnummer. Der Code enthält keine Titel.
 
-**Teams:** 2 bis 6, auf Wunsch mit eigenen Namen. Sie bleiben auf dem Gerät und stehen nicht im QR-Code.
+**Teams und Ziel:** 2 bis 30 Teams und 2 bis 99 Karten zum Sieg, frei einstellbar. Die ersten zehn Teams haben eigene Farben, danach geht es mit „Team Blau 2“ weiter. Teams können eigene Namen bekommen. Sie bleiben auf dem Gerät und stehen nicht im QR-Code.
 
 **Regeln:** Jedes Team startet mit einer Karte und zwei Chips. Vor der Auflösung darf ein anderes Team mit einem Chip Einspruch erheben und eine andere Stelle wählen. Liegt nur der Einspruch richtig, geht die Karte an dieses Team. Wer zuerst das Ziel erreicht, gewinnt.
 

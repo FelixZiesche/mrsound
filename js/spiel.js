@@ -1,6 +1,19 @@
 // Spielregeln als reine Funktionen: Jeder Zug bekommt einen Zustand und gibt einen neuen zurück.
-export const FARBEN = ['blau', 'rot', 'gelb', 'gruen', 'lila', 'orange'];
+export const FARBEN = ['blau', 'rot', 'gelb', 'gruen', 'lila', 'orange', 'tuerkis', 'pink', 'limette', 'grau'];
+export const MIN = 2, MAX_TEAMS = 30, MAX_ZIEL = 99; // MIN gilt für Teams und Karten zum Sieg
 export const CHIPS = 2;
+
+// Kennung je Team. Sind die Farben verbraucht, geht es mit blau2, rot2 … weiter.
+export const TEAMFARBEN = Array.from({ length: MAX_TEAMS }, (_, i) => {
+  const runde = Math.floor(i / FARBEN.length) + 1;
+  return FARBEN[i % FARBEN.length] + (runde > 1 ? runde : '');
+});
+
+/** Macht aus einer Eingabe eine ganze Zahl in den Grenzen. Unlesbares ergibt den alten Wert. */
+export function begrenze(wert, min, max, sonst) {
+  const n = String(wert ?? '').trim() === '' ? NaN : Math.trunc(Number(wert));
+  return Number.isNaN(n) ? sonst : Math.min(max, Math.max(min, n));
+}
 
 const kopie = z => structuredClone(z);
 const verlange = (bedingung, meldung) => { if (!bedingung) throw new Error(meldung); };
@@ -15,10 +28,11 @@ export function mische(liste, zufall = Math.random) {
 }
 
 export function neuesSpiel({ teams, ziel, songs, zufall = Math.random }) {
-  verlange(teams >= 2 && teams <= FARBEN.length, `Möglich sind 2 bis ${FARBEN.length} Teams.`);
+  verlange(Number.isInteger(teams) && teams >= MIN && teams <= MAX_TEAMS, `Möglich sind ${MIN} bis ${MAX_TEAMS} Teams.`);
+  verlange(Number.isInteger(ziel) && ziel >= MIN && ziel <= MAX_ZIEL, `Möglich sind ${MIN} bis ${MAX_ZIEL} Karten zum Sieg.`);
   verlange(songs.length > teams, 'Die Liste hat zu wenige Songs für so viele Teams.');
   const stapel = mische(songs, zufall);
-  const liste = FARBEN.slice(0, teams).map(farbe => ({ farbe, karten: [stapel.shift()], chips: CHIPS }));
+  const liste = TEAMFARBEN.slice(0, teams).map(farbe => ({ farbe, karten: [stapel.shift()], chips: CHIPS }));
   return {
     teams: liste, song: stapel.shift(), stapel, nummer: 1, amZug: 0, ziel,
     phase: 'hoeren', luecke: null, einspruch: null, ergebnis: null, sieger: [],
